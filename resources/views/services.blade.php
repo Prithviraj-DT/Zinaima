@@ -58,9 +58,9 @@
 </div>
 
 {{-- ══════ 2 — WHAT WE OFFER ══════ --}}
-<div class="bg-neutral-950 text-white py-24 px-5 sm:px-20 border-t border-white/5">
+<div class="bg-neutral-950 text-white py-24 px-5 md:px-20 border-t border-white/5">
     <div class="max-w-7xl mx-auto">
-        <div class="text-center mb-16" data-aos="fade-up">
+        <div class="text-center sm:mb-16" data-aos="fade-up">
             <span class="block font-barlow text-[0.55rem] tracking-[0.4em] uppercase text-white/20 mb-4">Services</span>
             <h2 class="font-anton text-4xl sm:text-6xl uppercase leading-none text-white">
                 What We <span class="text-[#068FFF]">Offer</span>
@@ -70,7 +70,7 @@
             </p>
         </div>
 
-        <div class="grid lg:grid-cols-3 sm:grid-cols-2 gap-px bg-white/5">
+        {{-- <div class="grid lg:grid-cols-3 sm:grid-cols-2 gap-px bg-white/5">
             @foreach($services as $serv)
             <div class="service-card relative bg-neutral-950 p-8 sm:p-10 flex flex-col gap-5 overflow-hidden border border-white/5 hover:border-[#068FFF]/30 transition-all duration-300" data-aos="fade-up">
                 <span class="w-12 h-12 flex items-center justify-center bg-[#068FFF]/10 text-[#068FFF] text-xl rounded-none">
@@ -86,12 +86,50 @@
                 </a>
             </div>
             @endforeach
+        </div> --}}
+        <div class="relative grid sm:grid-cols-2">
+            @foreach($services as $serv)
+
+            <div class="flex sm:justify-center justify-start items-center mt-5 sm:mt-10 relative group/item hover-service-img z-99 w-full" data-image="{{ $serv['image'] }}" data-aos="fade-up" data-aos-delay="{{ $loop->iteration * 100 }}">
+                <div class="flex flex-col gap-3 justify-center md:items-start items-start">
+                    <div class="flex gap-2 cursor-pointer items-start ">
+                        
+
+                        <a href="{{ route('getAservice', $serv['id']) }}" class=" flex flex-wrap items-center w-full">
+                            <span class="w-full uppercase transition-all duration-500 ease-[cubic-bezier(.77,0,.175,1)] delay-75
+                                translate-y-0 opacity-100
+                                group-hover/item:-translate-y-full group-hover/item:opacity-0 font-anton text-[clamp(1rem,8vw,1rem)] leading-none text-[#068FFF] flex-shrink-0">{{ $loop->iteration }}</span>
+                            {{-- Title --}}
+                            <span class="w-full font-anton text-2xl sm:text-4xl lg:text-6xl uppercase leading-none text-white transition-all duration-500 ease-[cubic-bezier(.77,0,.175,1)] delay-75
+                                translate-y-0 opacity-100
+                                group-hover/item:-translate-y-full group-hover/item:opacity-0">
+                                {{ $serv['title'] }}
+                            </span>
+
+                            {{-- Desc --}}
+                            <span class="font-barlow font-light md:text text-sm tracking-wider leading-relaxed uppercase w-full
+                                absolute top-0 left-0
+                                translate-y-full opacity-0
+                                transition-all duration-500 ease-[cubic-bezier(.77,0,.175,1)] delay-75
+                                group-hover/item:translate-y-0 group-hover/item:opacity-100 h-auto text-center">
+                                {{ $serv['summary'] }}
+                            </span>
+
+                            {{-- View more: only shows on small screens, below title --}}
+                            <span class="sm:hidden font-barlow text-xs uppercase tracking-wider text-[#068FFF] mt-1">
+                                View Details →
+                            </span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            @endforeach
         </div>
     </div>
 </div>
 
 {{-- ══════ 3 — OUR PROCESS ══════ --}}
-<div class="bg-black text-white py-24 px-5 sm:px-20 border-t border-white/5">
+<div class="bg-black text-white py-24 px-5 sm:px-20 border-t border-white/5 overflow-hidden">
     <div class="max-w-7xl mx-auto">
         <div class="text-center mb-20" data-aos="fade-up">
             <span class="block font-barlow text-[0.55rem] tracking-[0.4em] uppercase text-white/20 mb-4">How It Works</span>
@@ -179,7 +217,7 @@
             </p>
         </div>
 
-        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-px bg-white/5">
+        <div id="why-grid" class="relative grid md:grid-cols-2 lg:grid-cols-3 gap-px bg-white/5 overflow-hidden">
             @foreach([
                 ['fa-solid fa-bolt-lightning',   'Lightning Fast',        'AI-powered automation reduces production time by up to 70% without compromising quality.'],
                 ['fa-solid fa-crown',            'Premium Quality',       'Broadcast-ready output that meets the highest industry standards every single time.'],
@@ -317,6 +355,30 @@ document.addEventListener('DOMContentLoaded', () => {
     }, { threshold: 0.3 });
 
     statEls.forEach(el => observer.observe(el));
+
+    // Sliding Hover Effect for Why Cards
+    const whyGrid = document.getElementById('why-grid');
+    const whyHover = document.getElementById('why-hover');
+    const whyCards = document.querySelectorAll('.why-card');
+
+    if (whyGrid && whyHover) {
+        whyCards.forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                const rect = card.getBoundingClientRect();
+                const gridRect = whyGrid.getBoundingClientRect();
+
+                whyHover.style.width = `${rect.width}px`;
+                whyHover.style.height = `${rect.height}px`;
+                whyHover.style.left = `${rect.left - gridRect.left}px`;
+                whyHover.style.top = `${rect.top - gridRect.top}px`;
+                whyHover.style.opacity = '1';
+            });
+        });
+
+        whyGrid.addEventListener('mouseleave', () => {
+            whyHover.style.opacity = '0';
+        });
+    }
 });
 </script>
 

@@ -38,13 +38,25 @@
       <img id="img-follower-src" src="" alt="" class="w-full h-full object-cover">
     </div>
 
+    {{-- Service follower (larger, with tilt) --}}
+    <div id="img-follower-service"
+      class="fixed top-0 left-0 pointer-events-none opacity-0 transition-opacity duration-300 w-96 h-64 overflow-hidden shadow-2xl border border-white/10">
+      <div class="absolute inset-0 bg-black/50"></div>
+      <img id="img-follower-service-src" src="" alt="" class="w-full h-full object-cover">
+    </div>
+
     <script>
       const follower = document.getElementById('img-follower');
       const followerImg = document.getElementById('img-follower-src');
+      const followerService = document.getElementById('img-follower-service');
+      const followerServiceImg = document.getElementById('img-follower-service-src');
 
       let targetX = 0, targetY = 0;
       let currentX = 0, currentY = 0;
       let isLerping = false;
+      let prevMouseX = 0;
+      let targetTilt = 0;
+      let currentTilt = 0;
 
       // You can adjust the "floatiness" by tweaking the 0.1 value in the lerp function
       function lerp(start, end, amt) {
@@ -93,6 +105,92 @@
 
         card.addEventListener('mouseleave', () => {
           follower.style.opacity = '0';
+          isLerping = false;
+        });
+      });
+
+      let vx = 0;
+      let vy = 0;
+      let tiltV = 0;
+
+      const stiffness = 0.01;
+      const damping = 0.68;
+
+      const tiltStiffness = 0.01;
+      const tiltDamping = 0.82;
+
+      function updateServiceFollower() {
+        if (!isLerping) return;
+
+        // ---- POSITION (x, y) ----
+        const dx = targetX - currentX;
+        const dy = targetY - currentY;
+
+        vx += dx * stiffness;
+        vy += dy * stiffness;
+
+        vx *= damping;
+        vy *= damping;
+
+        currentX += vx;
+        currentY += vy;
+
+        // ---- TILT ----
+        const dt = targetTilt - currentTilt;
+
+        tiltV += dt * tiltStiffness;
+        tiltV *= tiltDamping;
+
+        currentTilt += tiltV;
+
+        // ---- APPLY ----
+        followerService.style.left = currentX + 'px';
+        followerService.style.top = currentY + 'px';
+        followerService.style.transform = `rotate(${currentTilt}deg)`;
+
+        requestAnimationFrame(updateServiceFollower);
+      }
+
+      document.querySelectorAll('.hover-service-img').forEach(card => {
+        const imgSrc = card.dataset.image;
+
+
+        card.addEventListener('mouseenter', (e) => {
+          followerServiceImg.src = imgSrc;
+          followerService.style.opacity = '1';
+
+          // Initialize positions to avoid flying in from (0,0)
+          targetX = e.clientX + 20;
+          targetY = e.clientY - 60;
+          currentX = targetX;
+          currentY = targetY;
+
+          if (!isLerping) {
+            isLerping = true;
+            updateServiceFollower();
+          }
+        });
+
+        card.addEventListener('mousemove', (e) => {
+          let x = e.clientX + 20;
+          let y = e.clientY - 60;
+          if (x + 288 > window.innerWidth) x = e.clientX - 288 - 20;
+          if (y + 192 > window.innerHeight) y = e.clientY - 192 + 60;
+
+          // Calculate horizontal velocity for tilt
+          const deltaX = e.clientX - (prevMouseX || e.clientX);
+          prevMouseX = e.clientX;
+
+          // Clamp tilt between -12 and 12 degrees
+          const tilt = Math.max(-12, Math.min(12, deltaX * 0.8));
+          targetTilt = tilt;
+
+          targetX = x;
+          targetY = y;
+        });
+
+        card.addEventListener('mouseleave', () => {
+          followerService.style.opacity = '0';
           isLerping = false;
         });
       });

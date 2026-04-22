@@ -61,9 +61,8 @@
             animation: orb-float 12s ease-in-out infinite;
         }
     </style>
-
+    
     <div class="relative min-h-screen bg-black flex items-center justify-center px-5 overflow-hidden">
-
         {{-- Ambient glow orbs --}}
         <div
             class="absolute top-1/4 left-1/4 w-[40vw] max-w-[500px] aspect-square bg-[#068FFF] rounded-full mix-blend-screen blur-[160px] opacity-[0.07] animate-orb pointer-events-none">

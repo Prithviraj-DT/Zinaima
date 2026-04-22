@@ -18,7 +18,6 @@
                 @endforeach
             </ul>
         </div>
-        <button class="bg-[#068FFF] text-white px-2 py-1 hover:bg-[#0083ef] rounded-md cursor-pointer xl:block hidden font-barlow">Login</button>
         <div x-data="{toggleMenu:false}" class="relative xl:hidden">
             <div class="text-white">
                 <button @click="toggleMenu=true" x-show="!toggleMenu" x-cloak><i class="fa-solid fa-bars"></i></button>
