@@ -1,51 +1,26 @@
-
-
 <?php
-$h_img1 = [
-    asset('images/500.png'),
-    asset('images/501.png'),
-    asset('images/502.png'),
-];
-$h_img2 = [
-    asset('images/503.png'),
-    asset('images/504.png'),
-    asset('images/505.png'),
-];
-$h_img3 = [
-    asset('images/506.png'),
-    asset('images/507.png'),
-    asset('images/508.png'),
-];
-$m_imgs = [
-    asset('images/m1.png'),
-    asset('images/m2.png'),
-    asset('images/m3.png'),
-    asset('images/m4.png'),
-];
+$h_img1 = [asset('images/500.png'), asset('images/501.png'), asset('images/502.png')];
+$h_img2 = [asset('images/503.png'), asset('images/504.png'), asset('images/505.png')];
+$h_img3 = [asset('images/506.png'), asset('images/507.png'), asset('images/508.png')];
+$m_imgs  = [asset('images/m1.png'),  asset('images/m2.png'),  asset('images/m3.png'),  asset('images/m4.png')];
 ?>
 
 <x-layout :active="$active" title="Home | DIGITRELL Studios">
-<x-slot:styles>
 
-<style>
+{{-- Three.js canvas — sits at z:0 behind all sections --}}
+<canvas id="three-canvas" class="bg-black"></canvas>
 
-</style>
-</x-slot:styles>
+{{-- ═══ 1 — HERO: NO bg-black so canvas shows through ═══ --}}
+<section class="xl:h-screen min-h-screen grid xl:grid-cols-2 overflow-hidden relative" style="z-index:1;">
 
-{{-- ── CUSTOM CURSOR ── --}}
-<div id="cursor"></div>
-<div id="cursor-ring"></div>
+    {{-- Dark veil — keeps text readable without hiding canvas --}}
+    {{-- <div class="absolute inset-0 bg-black/50 pointer-events-none z-0"></div> --}}
 
-{{-- ══════════════════════════════════════════
-     SECTION 1 — HERO
-══════════════════════════════════════════ --}}
-{{-- ═══════════════════════ 1 — HERO ═══════════════════════ --}}
-<section class="xl:h-screen min-h-screen bg-black grid xl:grid-cols-2 overflow-hidden relative">
-    <div class="absolute top-1/3 -left-24 w-[45vw] max-w-[550px] aspect-square bg-[#068FFF] rounded-full mix-blend-screen blur-[160px] opacity-10 animate-orb pointer-events-none"></div>
-    <div class="absolute bottom-1/4 left-1/4 w-[30vw] max-w-[350px] aspect-square bg-[#FF00CD] rounded-full mix-blend-screen blur-[180px] opacity-[0.06] animate-orb-delay pointer-events-none"></div>
-    <div class="absolute inset-0 backdrop-blur-3xl"></div>
+    {{-- Color orbs — amplify canvas nebula colors --}}
+    <div class="absolute top-1/3 -left-24 w-[45vw] max-w-[550px] aspect-square bg-[#068FFF] rounded-full mix-blend-screen blur-[160px] opacity-15 animate-orb pointer-events-none z-10"></div>
+    <div class="absolute bottom-1/4 left-1/4 w-[30vw] max-w-[350px] aspect-square bg-[#FF00CD] rounded-full mix-blend-screen blur-[180px] opacity-10 animate-orb-delay pointer-events-none z-10"></div>
 
-    {{-- Left copy --}}
+    {{-- Left: Copy --}}
     <div class="text-white flex flex-col justify-center px-8 md:px-20 z-50 py-24 xl:pt-24 xl:pb-0">
         <div class="flex items-center gap-4 mb-8 clip-reveal">
             <span class="w-8 h-px bg-[#068FFF]"></span>
@@ -61,7 +36,7 @@ $m_imgs = [
             <p class="font-barlow font-light text-[0.75rem] tracking-[0.3em] uppercase text-white/50 max-w-xs">Reimagining media production<br>through Generative AI</p>
         </div>
         <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-6 mt-10 clip-reveal delay-800">
-            <button class="font-barlow font-bold text-[0.65rem] sm:text-[0.75rem] tracking-[0.2em] uppercase bg-[#068FFF] text-white border border-[#068FFF] rounded-full px-6 sm:px-8 py-3 cursor-pointer hover:bg-transparent hover:text-[#068FFF] hover:shadow-[0_0_28px_rgba(6,143,255,0.4)] transition-all duration-300">
+            <button class="font-barlow font-bold text-[0.75rem] tracking-[0.2em] uppercase bg-[#068FFF] text-white border border-[#068FFF] rounded-full px-8 py-3 cursor-pointer hover:bg-transparent hover:text-[#068FFF] hover:shadow-[0_0_28px_rgba(6,143,255,.4)] transition-all duration-300">
                 Start a Project <i class="fa-solid fa-arrow-right text-xs ml-1"></i>
             </button>
             <a href="#work" class="font-barlow text-[0.7rem] tracking-[0.25em] uppercase text-white/40 border-b border-white/20 pb-0.5 hover:text-white hover:border-white transition-colors">See Our Work</a>
@@ -72,39 +47,20 @@ $m_imgs = [
         </div>
     </div>
 
-    {{-- Right swipers — Desktop --}}
+    {{-- Right: Swipers Desktop --}}
     <div class="xl:block hidden overflow-hidden relative h-screen z-10">
         <div class="pointer-events-none absolute top-0 left-0 w-full h-48 bg-gradient-to-b from-black via-black/70 to-transparent z-10"></div>
-        <div class="pointer-events-none absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-black to-transparent z-10"></div>
-        <div class="grid grid-cols-3 gap-3 h-full">
-            <div class="swiper swiper-up h-full">
-                <div class="swiper-wrapper">
-                    @foreach($h_img1 as $img)
-                    <div class="swiper-slide !h-auto"><img src="{{ $img }}" class="w-full h-64 object-cover rounded-xl" alt=""></div>
-                    @endforeach
-                </div>
-            </div>
-            <div class="swiper swiper-down h-full mt-16">
-                <div class="swiper-wrapper">
-                    @foreach($h_img2 as $img)
-                    <div class="swiper-slide !h-auto"><img src="{{ $img }}" class="w-full h-64 object-cover rounded-xl" alt=""></div>
-                    @endforeach
-                </div>
-            </div>
-            <div class="swiper swiper-up h-full">
-                <div class="swiper-wrapper">
-                    @foreach($h_img3 as $img)
-                    <div class="swiper-slide !h-auto"><img src="{{ $img }}" class="w-full h-64 object-cover rounded-xl" alt=""></div>
-                    @endforeach
-                </div>
-            </div>
+        <div class="grid grid-cols-3 gap-3 h-full p-3">
+            <div class="swiper swiper-up h-full"><div class="swiper-wrapper">@foreach($h_img1 as $img)<div class="swiper-slide !h-auto"><img src="{{ $img }}" class="w-full h-64 object-cover rounded-xl" alt=""></div>@endforeach</div></div>
+            <div class="swiper swiper-down h-full mt-16"><div class="swiper-wrapper">@foreach($h_img2 as $img)<div class="swiper-slide !h-auto"><img src="{{ $img }}" class="w-full h-64 object-cover rounded-xl" alt=""></div>@endforeach</div></div>
+            <div class="swiper swiper-up h-full"><div class="swiper-wrapper">@foreach($h_img3 as $img)<div class="swiper-slide !h-auto"><img src="{{ $img }}" class="w-full h-64 object-cover rounded-xl" alt=""></div>@endforeach</div></div>
         </div>
         <div class="pointer-events-none absolute bottom-0 left-0 w-full h-48 bg-gradient-to-t from-black via-black/70 to-transparent z-10"></div>
     </div>
 
-    {{-- Mobile swiper bg --}}
+    {{-- Mobile swipers --}}
     <div class="xl:hidden absolute inset-0 overflow-hidden">
-        <div class="absolute inset-0 bg-black/80 z-[8]"></div>
+        <div class="absolute inset-0 bg-black/70 z-[8]"></div>
         <div class="pointer-events-none absolute top-0 left-0 w-full h-40 bg-gradient-to-b from-black via-black/80 to-transparent z-10"></div>
         <div class="pointer-events-none absolute bottom-0 left-0 w-full h-40 bg-gradient-to-t from-black via-black/80 to-transparent z-10"></div>
         <div class="relative w-full h-full grid grid-cols-3 gap-2 p-2">
@@ -115,8 +71,9 @@ $m_imgs = [
     </div>
 </section>
 
-{{-- ═══════════════════════ 2 — POWER STATEMENT + LOGOS ═══════════════════════ --}}
-<section class="bg-black text-white py-24 px-5 sm:px-20 border-t border-white/5 overflow-hidden">
+{{-- ═══ Sections 2-9: solid bg covers the fixed canvas ═══ --}}
+
+<section class="bg-black text-white py-24 px-5 sm:px-20 border-t border-white/5 overflow-hidden relative" style="z-index:2;">
     <div class="mx-auto">
         <div class="grid xl:grid-cols-2 gap-16 items-center" data-aos="fade-up">
             <div>
@@ -127,7 +84,7 @@ $m_imgs = [
             </div>
             <div>
                 <p class="font-barlow font-light text-sm leading-relaxed tracking-wider uppercase text-white/60 mb-8">
-                    From spec ad sales to broadcast-quality video production and plug-and-play platform integrations — we help you transform creativity into measurable business growth with the speed only AI can deliver.
+                    From spec ad sales to broadcast-quality video production — we help you transform creativity into measurable business growth with the speed only AI can deliver.
                 </p>
                 <div class="relative h-px w-24 bg-gradient-to-r from-[#068FFF] to-transparent">
                     <span class="absolute left-0 top-1/2 -translate-y-1/2 w-1.5 h-1.5 rounded-full bg-[#068FFF] shadow-[0_0_8px_#068FFF]"></span>
@@ -139,14 +96,14 @@ $m_imgs = [
                 <div class="overflow-hidden">
                     <div class="flex gap-8 sm:gap-16 animate-marquee whitespace-nowrap">
                         @foreach(array_merge($m_imgs,$m_imgs,$m_imgs,$m_imgs) as $img)
-                            <img src="{{ $img }}" class="h-10 sm:h-16 md:h-24 object-contain flex-shrink-0 grayscale brightness-50 hover:grayscale-0 hover:brightness-100 transition-all duration-300" alt="">
+                        <img src="{{ $img }}" class="h-10 sm:h-16 md:h-24 object-contain flex-shrink-0 grayscale brightness-50 hover:grayscale-0 hover:brightness-100 transition-all duration-300" alt="">
                         @endforeach
                     </div>
                 </div>
                 <div class="overflow-hidden">
                     <div class="flex gap-8 sm:gap-16 animate-marquee-rev whitespace-nowrap">
                         @foreach(array_merge($m_imgs,$m_imgs,$m_imgs,$m_imgs) as $img)
-                            <img src="{{ $img }}" class="h-10 sm:h-16 md:h-24 object-contain flex-shrink-0 grayscale brightness-50 hover:grayscale-0 hover:brightness-100 transition-all duration-300" alt="">
+                        <img src="{{ $img }}" class="h-10 sm:h-16 md:h-24 object-contain flex-shrink-0 grayscale brightness-50 hover:grayscale-0 hover:brightness-100 transition-all duration-300" alt="">
                         @endforeach
                     </div>
                 </div>
@@ -155,8 +112,7 @@ $m_imgs = [
     </div>
 </section>
 
-{{-- ═══════════════════════ 3 — CREATIVE POSSIBILITIES ═══════════════════════ --}}
-<section class="sm:min-h-screen bg-neutral-950 text-white py-16 sm:py-24 px-5 sm:px-20 border-t border-white/5 overflow-hidden">
+<section class="sm:min-h-screen bg-neutral-950 text-white py-16 sm:py-24 px-5 sm:px-20 border-t border-white/5 overflow-hidden relative" style="z-index:2;">
     <div class="max-w-6xl mx-auto grid lg:grid-cols-2 gap-16 items-center">
         <div class="lg:flex hidden gap-6 justify-center items-center" data-aos="fade-right">
             <div class="relative border border-[#068FFF]/30 flex-shrink-0">
@@ -173,12 +129,10 @@ $m_imgs = [
         <div data-aos="fade-left">
             <span class="block font-barlow text-[0.55rem] tracking-[0.4em] uppercase text-white/20 mb-4">Our Edge</span>
             <h2 class="font-anton text-4xl sm:text-5xl uppercase leading-none text-white mb-6">
-                Unlimited <span class="text-[#068FFF]">Creative</span><br>
-                Possibilities,<br>
-                <span class="text-[#FF00CD]">Zero</span> Technical Barriers
+                Unlimited <span class="text-[#068FFF]">Creative</span><br>Possibilities,<br><span class="text-[#FF00CD]">Zero</span> Technical Barriers
             </h2>
             <p class="font-barlow font-light text-sm leading-relaxed tracking-wider uppercase text-white/60">
-                Experience a new era of media creation with our Generative AI solutions. Designed for studios, filmmakers, and media teams — our technology streamlines production workflows and enhances storytelling precision at unprecedented speed.
+                Experience a new era of media creation — our Generative AI solutions streamline production workflows and enhance storytelling precision at unprecedented speed.
             </p>
             <button class="mt-10 font-barlow font-bold text-[0.75rem] tracking-[0.2em] uppercase bg-[#068FFF] text-white border border-[#068FFF] rounded-full px-8 py-3 cursor-pointer hover:bg-transparent hover:text-[#068FFF] transition-all duration-300">
                 Explore Services <i class="fa-solid fa-arrow-right text-xs ml-1"></i>
@@ -191,50 +145,28 @@ $m_imgs = [
     </div>
 </section>
 
-{{-- ═══════════════════════ 4 — NEW WORK WE LOVE ═══════════════════════ --}}
-<section id="work" class="bg-black text-white py-24 px-5 sm:px-20 border-t border-white/5 overflow-hidden">
-    <div class=" mx-auto">
-        <div class="flex justify-between items-end mb-12" data-aos="fade-up">
+<section id="work" class="bg-black text-white py-24 px-5 sm:px-20 border-t border-white/5 overflow-hidden relative" style="z-index:2;">
+    <div class="mx-auto">
+        <div class="flex max-sm:flex-col max-sm:gap-4 justify-between items-start sm:items-end mb-12" data-aos="fade-up">
             <div>
                 <span class="block font-barlow text-[0.55rem] tracking-[0.4em] uppercase text-white/20 mb-4">Portfolio</span>
                 <h2 class="font-anton text-4xl sm:text-5xl uppercase leading-none">New Work We <span class="text-[#068FFF]">Love</span></h2>
             </div>
-            <a href="#" class="hidden sm:inline-flex items-center gap-2 font-barlow text-[0.7rem] tracking-[0.25em] uppercase text-[#068FFF] border-b border-[#068FFF] pb-0.5 hover:text-white hover:border-white transition-colors">
+            <a href="#" class="inline-flex items-center gap-2 font-barlow text-[0.7rem] tracking-[0.25em] uppercase text-[#068FFF] border-b border-[#068FFF] pb-0.5 hover:text-white hover:border-white transition-colors">
                 View All <i class="fa-solid fa-arrow-right"></i>
             </a>
         </div>
-        {{-- Mobile: simple 2-col grid --}}
         <div class="grid grid-cols-2 gap-1 sm:hidden">
-            <div class="work-item relative overflow-hidden aspect-square bg-black" data-aos="fade-right">
-                <img src="{{ asset('/images/ad1.jpg') }}" class="w-full h-full object-cover grayscale brightness-75" alt="">
+            @foreach([['ad1','AI Campaign','Brand Story'],['ad2','Motion','Identity Reel'],['ad3','AI Video','Launch Film'],['ad4','Brand','Storytelling']] as [$img,$tag,$title])
+            <div class="work-item relative overflow-hidden aspect-square bg-black">
+                <img src="{{ asset('/images/'.$img.'.jpg') }}" class="w-full h-full object-cover grayscale brightness-75" alt="">
                 <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex flex-col justify-end p-3">
-                    <span class="font-barlow text-[0.5rem] tracking-[0.2em] uppercase text-[#068FFF] font-bold mb-0.5">AI Campaign</span>
-                    <h3 class="font-anton text-sm uppercase text-white">Brand Story</h3>
+                    <span class="font-barlow text-[0.5rem] tracking-[0.2em] uppercase text-[#068FFF] font-bold mb-0.5">{{ $tag }}</span>
+                    <h3 class="font-anton text-sm uppercase text-white">{{ $title }}</h3>
                 </div>
             </div>
-            <div class="work-item relative overflow-hidden aspect-square bg-black" data-aos="fade-left">
-                <img src="{{ asset('/images/ad2.jpg') }}" class="w-full h-full object-cover grayscale brightness-75" alt="">
-                <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex flex-col justify-end p-3">
-                    <span class="font-barlow text-[0.5rem] tracking-[0.2em] uppercase text-[#068FFF] font-bold mb-0.5">Motion Graphics</span>
-                    <h3 class="font-anton text-sm uppercase text-white">Identity Reel</h3>
-                </div>
-            </div>
-            <div class="work-item relative overflow-hidden aspect-square bg-black" data-aos="fade-right" data-aos-delay="100">
-                <img src="{{ asset('/images/ad3.jpg') }}" class="w-full h-full object-cover grayscale brightness-75" alt="">
-                <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex flex-col justify-end p-3">
-                    <span class="font-barlow text-[0.5rem] tracking-[0.2em] uppercase text-[#068FFF] font-bold mb-0.5">AI Video</span>
-                    <h3 class="font-anton text-sm uppercase text-white">Launch Film</h3>
-                </div>
-            </div>
-            <div class="work-item relative overflow-hidden aspect-square bg-black" data-aos="fade-up" data-aos-delay="150">
-                <img src="{{ asset('/images/ad4.jpg') }}" class="w-full h-full object-cover grayscale brightness-75" alt="">
-                <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex flex-col justify-end p-3">
-                    <span class="font-barlow text-[0.5rem] tracking-[0.2em] uppercase text-[#068FFF] font-bold mb-0.5">Brand</span>
-                    <h3 class="font-anton text-sm uppercase text-white">Storytelling</h3>
-                </div>
-            </div>
+            @endforeach
         </div>
-        {{-- Desktop: 12-col grid --}}
         <div class="hidden sm:grid grid-cols-12 grid-rows-2 gap-1 h-[80vh]">
             <div class="work-item relative overflow-hidden col-span-7 row-span-1 bg-black" data-aos="fade-right">
                 <img src="{{ asset('/images/ad1.jpg') }}" class="w-full h-full object-cover grayscale brightness-75" alt="">
@@ -268,8 +200,7 @@ $m_imgs = [
     </div>
 </section>
 
-{{-- ═══════════════════════ 5 — PROCESS ═══════════════════════ --}}
-<section class="bg-neutral-950 text-white py-24 px-5 sm:px-20 border-t border-white/5 overflow-hidden" data-aos="fade-up">
+<section class="bg-neutral-950 text-white py-24 px-5 sm:px-20 border-t border-white/5 overflow-hidden relative" style="z-index:2;" data-aos="fade-up">
     <div class="max-w-5xl mx-auto text-center">
         <span class="block font-barlow text-[0.55rem] tracking-[0.4em] uppercase text-white/20 mb-4">Process</span>
         <h2 class="font-anton text-4xl sm:text-6xl uppercase leading-none text-white mb-6">
@@ -278,19 +209,25 @@ $m_imgs = [
         <div class="relative h-px w-40 mx-auto my-8 bg-gradient-to-r from-transparent via-[#068FFF] to-transparent">
             <span class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-1.5 h-1.5 rounded-full bg-[#068FFF] shadow-[0_0_10px_#068FFF]"></span>
         </div>
-        <p class="font-barlow font-light text-sm max-w-2xl mx-auto leading-relaxed tracking-wider uppercase text-white/50">
+        <p class="font-barlow font-light text-sm max-w-2xl mx-auto leading-relaxed tracking-wider uppercase text-white/50 mb-16">
             From spec ad sales to broadcast-quality video production — we help you transform creativity into measurable business growth at unprecedented speed.
         </p>
+        <div class="grid sm:grid-cols-3 gap-px bg-white/5">
+            @foreach([['01','Concept','You bring the idea — we architect the execution plan.'],['02','Generate','Our AI renders cinematic assets in hours, not weeks.'],['03','Deliver','Final assets across every format, platform-ready.']] as [$n,$t,$d])
+            <div class="group bg-neutral-950 p-8 sm:p-10 text-left hover:bg-black transition-colors duration-300">
+                <p class="font-barlow font-bold text-[0.7rem] tracking-[0.35em] text-[#068FFF] mb-4">{{ $n }}</p>
+                <h3 class="font-barlow font-bold text-sm uppercase tracking-wider text-white mb-3 group-hover:text-[#068FFF] transition-colors">{{ $t }}</h3>
+                <p class="font-barlow font-light text-xs leading-relaxed tracking-wider uppercase text-white/50">{{ $d }}</p>
+            </div>
+            @endforeach
+        </div>
     </div>
 </section>
 
-{{-- ═══════════════════════ 6 — WE CRAFT STORIES (CTA) ═══════════════════════ --}}
-<section class="relative flex flex-col justify-center items-center text-white py-24 px-5 sm:px-20 overflow-hidden" data-aos="fade-up">
+<section class="relative flex flex-col justify-center items-center text-white py-24 px-5 sm:px-20 overflow-hidden" style="z-index:2;" data-aos="fade-up">
     <img src="{{ asset('images/bg1.jpg') }}" class="absolute inset-0 w-full h-full object-cover opacity-20 grayscale contrast-110" alt="">
     <div class="absolute inset-0 bg-gradient-to-t from-black via-black/80 to-black/70"></div>
-    <div class="absolute inset-0 pointer-events-none"
-         style="background:radial-gradient(ellipse 55% 60% at 15% 50%,rgba(6,143,255,.12),transparent 70%),radial-gradient(ellipse 55% 60% at 85% 50%,rgba(255,0,205,.09),transparent 70%)">
-    </div>
+    <div class="absolute inset-0 pointer-events-none" style="background:radial-gradient(ellipse 55% 60% at 15% 50%,rgba(6,143,255,.12),transparent 70%),radial-gradient(ellipse 55% 60% at 85% 50%,rgba(255,0,205,.09),transparent 70%)"></div>
     <div class="relative z-10 text-center max-w-4xl mx-auto">
         <span class="block font-barlow text-[0.55rem] tracking-[0.4em] uppercase text-white/20 mb-4">Our Craft</span>
         <h2 class="font-anton text-4xl sm:text-5xl md:text-7xl xl:text-8xl uppercase leading-none text-white mb-6">
@@ -305,31 +242,29 @@ $m_imgs = [
     </div>
 </section>
 
-{{-- ═══════════════════════ 7 — GALLERY ═══════════════════════ --}}
-<section class="bg-black border-t border-white/5 h-[70vh] sm:h-screen sm:max-h-screen flex flex-col overflow-hidden" data-aos="fade-up">
-    <div class="px-5 sm:px-20 pt-6 sm:pt-10 pb-3 sm:pb-4 flex-shrink-0">
+<section class="bg-black border-t border-white/5 h-[70vh] sm:h-screen flex flex-col overflow-hidden relative" style="z-index:2;" data-aos="fade-up">
+    <div class="px-5 sm:px-20 pt-6 sm:pt-10 pb-3 flex-shrink-0">
         <span class="block font-barlow text-[0.55rem] tracking-[0.4em] uppercase text-white/20">Visual Gallery</span>
     </div>
     <div class="grid grid-cols-2 sm:grid-cols-3 flex-1 min-h-0">
         <div class="grid grid-rows-4 min-h-0 h-full">
-            <div class="g-cell row-span-2 overflow-hidden border border-black min-h-0" data-aos="flip-left"><img src="{{ asset('images/g1.jpg') }}" class="w-full h-full object-cover grayscale brightness-80" alt=""></div>
-            <div class="g-cell row-span-1 overflow-hidden border border-black min-h-0" data-aos="flip-up"><img src="{{ asset('images/g2.jpg') }}" class="w-full h-full object-cover grayscale brightness-80" alt=""></div>
-            <div class="g-cell row-span-1 overflow-hidden border border-black min-h-0" data-aos="flip-right"><img src="{{ asset('images/g3.jpg') }}" class="w-full h-full object-cover grayscale brightness-80" alt=""></div>
+            <div class="g-cell row-span-2 overflow-hidden border border-black" data-aos="flip-left"><img src="{{ asset('images/g1.jpg') }}" class="w-full h-full object-cover grayscale brightness-80" alt=""></div>
+            <div class="g-cell row-span-1 overflow-hidden border border-black" data-aos="flip-up"><img src="{{ asset('images/g2.jpg') }}" class="w-full h-full object-cover grayscale brightness-80" alt=""></div>
+            <div class="g-cell row-span-1 overflow-hidden border border-black" data-aos="flip-right"><img src="{{ asset('images/g3.jpg') }}" class="w-full h-full object-cover grayscale brightness-80" alt=""></div>
         </div>
         <div class="grid grid-rows-4 min-h-0 h-full">
-            <div class="g-cell row-span-1 overflow-hidden border border-black min-h-0" data-aos="flip-up"><img src="{{ asset('images/g4.jpg') }}" class="w-full h-full object-cover grayscale brightness-80" alt=""></div>
-            <div class="g-cell row-span-2 overflow-hidden border border-black min-h-0" data-aos="zoom-in"><img src="{{ asset('images/g5.jpg') }}" class="w-full h-full object-cover grayscale brightness-80" alt=""></div>
-            <div class="g-cell row-span-1 overflow-hidden border border-black min-h-0" data-aos="flip-down"><img src="{{ asset('images/g6.jpg') }}" class="w-full h-full object-cover grayscale brightness-80" alt=""></div>
+            <div class="g-cell row-span-1 overflow-hidden border border-black" data-aos="flip-up"><img src="{{ asset('images/g4.jpg') }}" class="w-full h-full object-cover grayscale brightness-80" alt=""></div>
+            <div class="g-cell row-span-2 overflow-hidden border border-black" data-aos="zoom-in"><img src="{{ asset('images/g5.jpg') }}" class="w-full h-full object-cover grayscale brightness-80" alt=""></div>
+            <div class="g-cell row-span-1 overflow-hidden border border-black" data-aos="flip-down"><img src="{{ asset('images/g6.jpg') }}" class="w-full h-full object-cover grayscale brightness-80" alt=""></div>
         </div>
         <div class="hidden sm:grid grid-rows-4 min-h-0 h-full">
-            <div class="g-cell row-span-2 overflow-hidden border border-black min-h-0" data-aos="flip-right"><img src="{{ asset('images/g7.jpg') }}" class="w-full h-full object-cover grayscale brightness-80" alt=""></div>
-            <div class="g-cell row-span-2 overflow-hidden border border-black min-h-0" data-aos="flip-left"><img src="{{ asset('images/g8.jpg') }}" class="w-full h-full object-cover grayscale brightness-80" alt=""></div>
+            <div class="g-cell row-span-2 overflow-hidden border border-black" data-aos="flip-right"><img src="{{ asset('images/g7.jpg') }}" class="w-full h-full object-cover grayscale brightness-80" alt=""></div>
+            <div class="g-cell row-span-2 overflow-hidden border border-black" data-aos="flip-left"><img src="{{ asset('images/g8.jpg') }}" class="w-full h-full object-cover grayscale brightness-80" alt=""></div>
         </div>
     </div>
 </section>
 
-{{-- ═══════════════════════ 8 — AI STATEMENT ═══════════════════════ --}}
-<section class="bg-black text-white py-24 px-5 sm:px-20 border-t border-white/5 overflow-hidden" data-aos="fade-up">
+<section class="bg-black text-white py-24 px-5 sm:px-20 border-t border-white/5 overflow-hidden relative" style="z-index:2;" data-aos="fade-up">
     <div class="max-w-6xl mx-auto grid xl:grid-cols-2 gap-16 items-center">
         <div>
             <span class="block font-barlow text-[0.55rem] tracking-[0.4em] uppercase text-white/20 mb-4">Technology</span>
@@ -339,10 +274,10 @@ $m_imgs = [
         </div>
         <div>
             <p class="font-barlow font-light text-sm leading-relaxed tracking-wider uppercase text-white/60 mb-6">
-                Experience a new era of media creation with our Generative AI solutions. Designed for studios, filmmakers, and media teams — our technology streamlines production workflows, automates visual creation, and enhances storytelling precision.
+                Experience a new era of media creation with our Generative AI solutions — streamlining workflows, automating visual creation, and enhancing storytelling precision.
             </p>
             <p class="font-barlow font-light text-sm leading-relaxed tracking-wider uppercase text-white/60">
-                From seamless editing to intelligent content generation, our solutions empower your team to deliver high-quality, visually compelling media faster.
+                From seamless editing to intelligent content generation, deliver high-quality media faster than ever before.
             </p>
             <div class="mt-10 flex gap-4 flex-wrap">
                 <button class="font-barlow font-bold text-[0.75rem] tracking-[0.2em] uppercase bg-[#068FFF] text-white border border-[#068FFF] rounded-full px-8 py-3 cursor-pointer hover:bg-transparent hover:text-[#068FFF] transition-all duration-300">Learn More</button>
@@ -352,8 +287,7 @@ $m_imgs = [
     </div>
 </section>
 
-{{-- ═══════════════════════ 9 — FAQ ═══════════════════════ --}}
-<section class="bg-neutral-950 text-white py-24 px-5 sm:px-20 border-t border-white/5 overflow-hidden" data-aos="fade-up">
+<section class="bg-neutral-950 text-white py-24 px-5 sm:px-20 border-t border-white/5 overflow-hidden relative" style="z-index:2;" data-aos="fade-up">
     <div class="max-w-4xl mx-auto">
         <div class="text-center mb-16">
             <span class="block font-barlow text-[0.55rem] tracking-[0.4em] uppercase text-white/20 mb-4">Support</span>
@@ -378,9 +312,7 @@ $m_imgs = [
                         <i class="fa-solid fa-plus"></i>
                     </span>
                 </button>
-                <div class="faq-body font-barlow font-light text-sm text-white/60 leading-relaxed tracking-wider">
-                    {{ $a }}
-                </div>
+                <div class="faq-body font-barlow font-light text-sm text-white/60 leading-relaxed tracking-wider">{{ $a }}</div>
             </div>
             @endforeach
         </div>
@@ -394,46 +326,21 @@ $m_imgs = [
 </section>
 
 <x-slot:scripts>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
-/* ── CUSTOM CURSOR ── */
-const cur = document.getElementById('cursor');
-const ring = document.getElementById('cursor-ring');
-let mx = 0, my = 0, rx = 0, ry = 0;
-document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; cur.style.left = mx+'px'; cur.style.top = my+'px'; });
-(function lerp() {
-    rx += (mx - rx) * 0.12;
-    ry += (my - ry) * 0.12;
-    ring.style.left = rx+'px';
-    ring.style.top  = ry+'px';
-    requestAnimationFrame(lerp);
-})();
 
-/* ── FAQ ACCORDION ── */
+/* ══ FAQ ══ */
 function toggleFaq(btn) {
-    const item = btn.closest('.faq-item');
-    const isOpen = item.classList.contains('open');
-    document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
-    if (!isOpen) item.classList.add('open');
+    const item=btn.closest('.faq-item'), isOpen=item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(i=>i.classList.remove('open'));
+    if(!isOpen) item.classList.add('open');
 }
 
-/* ── SWIPER ── */
-const swiperOptions = {
-    direction: 'vertical', loop: true, slidesPerView: 'auto',
-    spaceBetween: 16, speed: 10000, allowTouchMove: false,
-    autoplay: { delay: 0, disableOnInteraction: false },
-};
-
-const dup = el => {
-    const w = el.querySelector('.swiper-wrapper');
-    const kids = Array.from(w.children);
-    for (let i = 0; i < 6; i++) kids.forEach(c => w.appendChild(c.cloneNode(true)));
-};
-
-document.querySelectorAll('.swiper-up').forEach(el => { dup(el); new Swiper(el, swiperOptions); });
-document.querySelectorAll('.swiper-down').forEach(el => {
-    dup(el);
-    new Swiper(el, { ...swiperOptions, autoplay: { delay:0, disableOnInteraction:false, reverseDirection:true } });
-});
+/* ══ Swiper ══ */
+const dup=el=>{const w=el.querySelector('.swiper-wrapper'),k=Array.from(w.children);for(let i=0;i<6;i++)k.forEach(c=>w.appendChild(c.cloneNode(true)));};
+const base={direction:'vertical',loop:true,slidesPerView:'auto',spaceBetween:16,speed:10000,allowTouchMove:false,autoplay:{delay:0,disableOnInteraction:false}};
+document.querySelectorAll('.swiper-up').forEach(el=>{dup(el);new Swiper(el,base);});
+document.querySelectorAll('.swiper-down').forEach(el=>{dup(el);new Swiper(el,{...base,autoplay:{delay:0,disableOnInteraction:false,reverseDirection:true}});});
 </script>
 </x-slot:scripts>
 </x-layout>

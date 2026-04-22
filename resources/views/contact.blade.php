@@ -64,7 +64,7 @@
     <!-- 2 -->
     <div id="contact-form" class="min-h-screen bg-neutral-950 flex flex-col gap-15 justify-center items-center py-5 lg:py-20">
         <h2 class="text-4xl text-[#068FFF] font-bold uppercase">Connect Us</h2>
-        <form method="POST" action="{{ route('contactUs') }}" class="lg:w-[50%]  max-sm:w-full px-5 text-white">
+        <form method="POST" action="{{ route('contactUs') }}" class="lg:w-[50%]  max-sm:w-full px-5 text-white font-barlow uppercase">
             @csrf
             @if(session('success'))
                 <div id="flash" class="text-[#068FFF] text-center p-3 rounded">
@@ -78,7 +78,7 @@
                     </label>
                     <div class="bg-white/5 px-2 py-1">
                         <i class="fa-solid fa-user text-white/50"></i>
-                        <input type="text" class="focus:outline-none" name="name" placeholder="Full Name">
+                        <input type="text" class="focus:outline-none uppercase text-sm" name="name" placeholder="Full Name">
                     </div>
                     @error('name')
                         <p class="text-red-400">{{$message}}</p>
@@ -90,7 +90,7 @@
                     </label>
                     <div class="bg-white/5 px-2 py-1">
                         <i class="fa-solid fa-phone text-white/50"></i>
-                        <input type="text" class="focus:outline-none" name="phone" placeholder="Phone">
+                        <input type="text" class="focus:outline-none uppercase text-sm" name="phone" placeholder="Phone">
                     </div>
                     @error('phone')
                         <p class="text-red-400">{{$message}}</p>
@@ -102,7 +102,7 @@
                     </label>
                     <div class="bg-white/5 px-2 py-1">
                         <i class="fa-solid fa-envelope text-white/50"></i>
-                        <input type="text" class="focus:outline-none" name="email" placeholder="Your @email.com">
+                        <input type="text" class="focus:outline-none uppercase text-sm" name="email" placeholder="Your @email.com">
                     </div>
                     @error('email')
                         <p class="text-red-400">{{$message}}</p>
@@ -114,7 +114,7 @@
                     </label>
                     <div class="bg-white/5 px-2 py-1">
                         <i class="fa-regular fa-building text-white/50"></i>
-                        <input type="text" class="focus:outline-none" name="company" placeholder="Your Company name">
+                        <input type="text" class="focus:outline-none uppercase text-sm" name="company" placeholder="Your Company name">
                     </div>
                     @error('company')
                         <p class="text-red-400">{{$message}}</p>
@@ -126,7 +126,7 @@
                     <label for="">
                         Our Services <span class="text-red-400">*</span>
                     </label>
-                    <select name="service" class="bg-white/5 px-2 py-1 font-bold">
+                    <select name="service" class="bg-white/5 px-2 py-1 font-bold uppercase text-sm">
                         @foreach($services as $serv)
                         <option value="{{$serv['title']}}">{{$serv['title']}}</option>
                         @endforeach
@@ -140,7 +140,7 @@
                         Additional Comments <span class="text-red-400">*</span>
                     </label>
                     <div class="bg-white/5 px-2 py-1">
-                        <textarea rows=4 type="text" name="comments" class="focus:outline-none resize-none w-full" placeholder="Any specific requirements or notes?"></textarea>
+                        <textarea rows=4 type="text" name="comments" class="focus:outline-none resize-none w-full uppercase text-sm" placeholder="Any specific requirements or notes?"></textarea>
                     </div>
                     @error('comments')
                         <p class="text-red-400">{{$message}}</p>

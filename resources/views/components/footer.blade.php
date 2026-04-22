@@ -1,6 +1,6 @@
-<div class="min-h-screen bg-black text-gray-400 sm:px-20 px-5 pt-10 sm:pt-20 flex justify-center flex-col gap-10">
-    <h1 class="md:text-7xl sm:text-4xl text-2xl font-bold">Zinaima</h1>
-    <div class="grid md:grid-cols-6 sm:grid-cols-3 grid-cols-2 sm:py-20 py-5 max-xl:text-xs place-content-center">
+<div class="min-h-screen bg-black text-gray-400 sm:px-20 px-5 pt-10 sm:pt-20 flex justify-center flex-col gap-10 relative">
+    <h1 class="md:text-7xl sm:text-4xl text-2xl font-bold font-anton">Zinaima</h1>
+    <div class="grid md:grid-cols-6 sm:grid-cols-3 grid-cols-2 sm:py-20 py-5 max-xl:text-xs place-content-center font-barlow">
         <div class="">
             <h3 class="text-white mb-5">Company</h3>
             <div class="flex flex-col gap-2 max-md:mb-5">
