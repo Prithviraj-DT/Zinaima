@@ -141,30 +141,131 @@
         </div>
     </div>
     <!-- 2 -->
-    <div class="bg-black sm:p-20 p-5 py-10 sm:py-20">
-        <div class="flex justify-center items-start flex-col mb-8 sm:mb-0">
-            <h1 class="text-white lg:text-[50px] text-2xl sm:text-4xl font-bold text-start uppercase"><span
-                    class="text-[#068FFF] font-bold">Stories</span> in Motion</h1>
-            <i class="fa-solid fa-square mt-3 text-[#068FFF] text-xs"></i>
+    <div class="bg-neutral-950 sm:px-20 px-5 py-16 sm:py-24">
+
+        {{-- Section header --}}
+        <div class="flex items-end justify-between mb-0">
+            <div>
+                <p class="text-[#068FFF] text-[0.6rem] tracking-[0.4em] uppercase font-bold mb-3">Latest Articles</p>
+                <h1 class="text-white lg:text-[56px] text-3xl font-anton uppercase leading-none">
+                    Stories<br><span class="text-[#068FFF]">in Motion</span>
+                </h1>
+            </div>
+            <span class="text-white/10 font-anton text-[80px] leading-none hidden sm:block select-none">
+                {{ str_pad(count($blog), 2, '0', STR_PAD_LEFT) }}
+        </span>
+    </div>
+
+    {{-- Divider --}}
+    <div class="w-full h-px bg-white/10 mt-8 mb-0"></div>
+
+    {{-- Mobile --}}
+    <div class="md:hidden grid grid-cols-1 gap-5 mt-8">
+        @foreach($blog as $blo)
+        <div class="group">
+            <div class="overflow-hidden aspect-video w-full">
+                <img src="{{ $blo['image'] }}" class="object-cover w-full h-full scale-105 group-hover:scale-100 transition-transform duration-700" alt="">
+            </div>
+            <div class="mt-4">
+                <p class="text-white/40 text-[0.6rem] tracking-[0.3em] uppercase mb-1">{{ $blo['publishedOn'] }}</p>
+                <h3 class="text-[#068FFF] font-bold uppercase text-lg leading-tight">{{ $blo['title'] }}</h3>
+                <p class="text-white/60 text-xs mt-2 leading-relaxed">{{ $blo['summary'] }}</p>
+                <a href="{{ route('getAblog', $blo['id']) }}" class="inline-flex items-center gap-2 text-[#068FFF] text-xs mt-3 tracking-widest uppercase">
+                    Read More <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                </a>
+            </div>
         </div>
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        @endforeach
+    </div>
+    
+    {{-- Desktop --}}
+    <div class="hidden md:block">
+        <div class="grid grid-cols-7">
             @foreach($blog as $blo)
-                <div class="flex items-center justify-center gap-10 sm:mt-5">
-                    <div class="w-full max-w-[783.75px] sm:h-112.25 text-white overflow-hidden">
-                        <div class="h-70 w-full overflow-hidden ">
-                            <img src="{{ $blo['image'] }}" class="object-cover w-full h-full" alt="">
-                        </div>
-                        <div class="sm:h-47.75 flex flex-col justify-center max-sm:mt-3">
-                            <h3 class="font-bold lg:text-[30px] text-[#068FFF] uppercase font-bold">{{ $blo['title'] }}</h3>
-                            <p class="text-sm">{{ $blo['summary'] }}</p>
-                            <div class="sm:py-2">
-                                <a href="{{ route('getAblog', $blo['id']) }}" class="text-[#068FFF] cursor-pointer">Read
-                                    More <i class="fa-solid fa-arrow-right"></i></a>
-                            </div>
+            <div></div>
+            <div class="blog-row group relative cursor-default col-span-5">
+
+                {{-- Progress line --}}
+                <div class="absolute bottom-0 left-0 w-full h-px bg-white/10 z-10">
+                    <div class="blog-line h-full bg-[#068FFF] w-0 transition-all duration-700 ease-out"></div>
+                </div>
+
+                <div class="grid grid-cols-7">
+
+                    {{-- Index --}}
+                    <div class="col-span-1 flex items-center py-8 pr-4 pl-4">
+                        <span class="font-anton text-[11px] tracking-[0.3em] text-white/20 group-hover:text-[#068FFF] transition-colors duration-500">
+                            {{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}
+                        </span>
+                    </div>
+
+                    {{-- Title + date --}}
+                    <div class="col-span-3 flex flex-col justify-center py-8 pr-4">
+                        <p class="text-white/30 text-[0.55rem] tracking-[0.35em] uppercase mb-2">{{ $blo['publishedOn'] }}</p>
+                        <p class="text-white font-bold text-sm uppercase leading-snug tracking-wide group-hover:text-[#068FFF] transition-colors duration-300">
+                            {{ $blo['title'] }}
+                        </p>
+                        <p class="text-white/50 text-xs leading-relaxed tracking-wide line-clamp-2 mt-1">{{ $blo['summary'] }}</p>
+                        <a href="{{ route('getAblog', $blo['id']) }}"
+                        class="inline-flex items-center gap-2 mt-4 text-[#068FFF] text-[0.6rem] tracking-[0.35em] uppercase
+                                opacity-0 group-hover:opacity-100 -translate-x-2 group-hover:translate-x-0 transition-all duration-500">
+                            Read Article
+                            <span class="w-6 h-px bg-[#068FFF] inline-block"></span>
+                            <i class="fa-solid fa-arrow-right text-[9px]"></i>
+                        </a>
+                    </div>
+
+                    {{-- Image reveal cell --}}
+                    <div class="col-span-2 relative flex items-center justify-center py-6">
+                        <div class="blog-thumb pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2
+                                    w-[180px] h-[240px] z-[60] opacity-0 overflow-hidden
+                                    shadow-[0_25px_60px_rgba(0,0,0,0.8)] border border-white/10"
+                            style="transition: opacity 0.4s ease-out;">
+                            <img src="{{ $blo['image'] }}"
+                                alt="{{ $blo['title'] }}"
+                                class="w-full h-full object-cover blog-thumb-img scale-110 group-hover:scale-100 duration-700">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
                         </div>
                     </div>
+
+                    {{-- Right tag --}}
+            <div class="col-span-1 flex items-center justify-end py-8">
+                <span class="text-white/10 group-hover:text-[#068FFF]/30 transition-colors duration-500 text-[0.55rem] tracking-[0.3em] uppercase rotate-90 whitespace-nowrap">
+                    Blog
+                </span>
+            </div>
+
                 </div>
+            </div>
+            <div></div>
             @endforeach
         </div>
     </div>
+</div>
 </x-layout>
+
+<script>
+(function () {
+    let activeThumb = null;
+
+    document.querySelectorAll('.blog-row').forEach(row => {
+        const thumb    = row.querySelector('.blog-thumb');
+        const thumbImg = row.querySelector('.blog-thumb-img');
+        if (!thumb || !thumbImg) return;
+
+        row.addEventListener('mouseenter', () => {
+            if (activeThumb && activeThumb !== thumb) {
+                activeThumb.style.zIndex = '60';
+            }
+            thumb.style.zIndex  = '61';
+            thumb.style.opacity = '1';
+            activeThumb = thumb;
+        });
+
+        row.addEventListener('mouseleave', () => {
+            thumb.style.opacity = '0';
+            setTimeout(() => { thumb.style.zIndex = '60'; }, 400);
+        });
+    });
+})();
+</script>

@@ -64,63 +64,62 @@
         }
     </style>
 
-    <div class="relative overflow-hidden">
-        {{-- Top / bottom fade --}}
-        <div
-            class="pointer-events-none absolute top-0 left-0 w-full h-40 bg-gradient-to-b from-black via-black/80 to-transparent z-10">
-        </div>
-        <div
-            class="pointer-events-none absolute bottom-0 left-0 w-full h-40 bg-gradient-to-t from-black via-black/80 to-transparent z-10">
-        </div>
+<div class="relative overflow-hidden" id="hero">
+    {{-- Top / bottom fade --}}
+    <div class="pointer-events-none absolute top-0 left-0 w-full h-40 bg-gradient-to-b from-black via-black/80 to-transparent z-10"></div>
+    <div class="pointer-events-none absolute bottom-0 left-0 w-full h-40 bg-gradient-to-t from-black via-black/80 to-transparent z-10"></div>
 
-        {{-- BG image --}}
-        <img src="{{ asset('images/bg1.jpg') }}" class="w-full object-cover h-screen" alt="">
+    {{-- BG image — parallax layer --}}
+    <img
+        src="{{ asset('images/bg1.jpg') }}"
+        id="hero-bg"
+        class="w-full object-cover h-screen scale-110 will-change-transform"
+        style="transform-origin: center center;"
+        alt=""
+    >
 
-        {{-- Dark overlay --}}
-        <div class="inset-0 absolute bg-black/75 h-screen"></div>
+    {{-- Dark overlay --}}
+    <div class="inset-0 absolute bg-black/75 h-screen"></div>
 
-        {{-- Ambient glow orbs (sit above overlay, below content) --}}
-        <div
-            class="absolute top-1/3 left-1/4 w-[40vw] max-w-[500px] aspect-square bg-[#068FFF] rounded-full mix-blend-screen blur-[160px] opacity-[0.08] animate-orb pointer-events-none z-10">
-        </div>
-        <div
-            class="absolute bottom-1/3 right-1/4 w-[30vw] max-w-[380px] aspect-square bg-[#FF00CD] rounded-full mix-blend-screen blur-[180px] opacity-[0.05] animate-orb-delay pointer-events-none z-10">
-        </div>
+    {{-- Ambient glow orbs — slow drift --}}
+    {{-- Orb 1 — JS moves the wrapper, CSS floats the inner orb --}}
+<div id="orb-1-wrap" class="absolute top-1/3 left-1/4 will-change-transform pointer-events-none z-10">
+    <div class="w-[40vw] max-w-[500px] aspect-square bg-[#068FFF] rounded-full mix-blend-screen blur-[160px] opacity-[0.08] animate-orb"></div>
+</div>
 
-        {{-- Subtle grid texture --}}
-        <div class="absolute inset-0 pointer-events-none opacity-[0.025] z-10"
-            style="background-image: linear-gradient(rgba(255,255,255,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.5) 1px, transparent 1px); background-size: 60px 60px;">
-        </div>
+{{-- Orb 2 --}}
+<div id="orb-2-wrap" class="absolute bottom-1/3 right-1/4 will-change-transform pointer-events-none z-10">
+    <div class="w-[30vw] max-w-[380px] aspect-square bg-[#FF00CD] rounded-full mix-blend-screen blur-[180px] opacity-[0.05] animate-orb-delay"></div>
+</div>
 
-        {{-- Content --}}
-        <div class="inset-0 absolute h-screen flex items-center justify-center px-5 py-20 sm:p-20 z-20">
-            <div class="w-full">
-                <div class="flex justify-start items-center text-white">
+    {{-- Subtle grid texture --}}
+    <div class="absolute inset-0 pointer-events-none opacity-[0.025] z-10"
+        style="background-image: linear-gradient(rgba(255,255,255,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.5) 1px, transparent 1px); background-size: 60px 60px;">
+    </div>
 
-                    {{-- Vertical label — unchanged --}}
-                    <h1
-                        class="text-xs font-bold mb-3 text-white max-md:mt-5 rotate-270 whitespace-nowrap tracking-[5px] hidden sm:block clip-reveal">
-                        WHO <span class="text-[#068FFF]">WE</span> ARE
-                    </h1>
+    {{-- Content — subtle upward counter-parallax --}}
+    <div id="hero-content" class="inset-0 absolute h-screen flex items-center justify-center px-5 py-20 sm:p-20 z-20 will-change-transform">
+        <div class="w-full">
+            <div class="flex justify-start items-center text-white">
+                <h1 class="text-xs font-bold mb-3 text-white max-md:mt-5 rotate-270 whitespace-nowrap tracking-[5px] hidden sm:block clip-reveal">
+                    WHO <span class="text-[#068FFF]">WE</span> ARE
+                </h1>
+                <p class="mb-3 text-start text-2xl sm:text-[50px] uppercase font-anton clip-reveal delay-200">
+                    Pioneering the future of digital storytelling through
+                    <span class="text-[#068FFF]">Generative AI</span>
+                    and creative Innovation<span class="text-[#068FFF]">.</span>
+                </p>
+            </div>
 
-                    {{-- Main headline — clip reveal, design unchanged --}}
-                    <p class="mb-3 text-start text-2xl sm:text-[50px] uppercase font-anton clip-reveal delay-200">
-                        Pioneering the future of digital storytelling through
-                        <span class="text-[#068FFF]">Generative AI</span>
-                        and creative Innovation<span class="text-[#068FFF]">.</span>
-                    </p>
-                </div>
-
-                {{-- Scroll indicator — replaced with pulsing line version --}}
-                <div class="flex justify-center items-center flex-col text-white clip-reveal delay-400">
-                    <a href="#origin" class="flex flex-col justify-center items-center gap-2">
-                        <span class="font-barlow text-[0.6rem] tracking-[0.45em] uppercase text-white/50">SCROLL</span>
-                        <div class="w-px h-8 bg-gradient-to-b from-[#068FFF] to-transparent animate-scroll-pulse"></div>
-                    </a>
-                </div>
+            <div class="flex justify-center items-center flex-col text-white clip-reveal delay-400">
+                <a href="#origin" class="flex flex-col justify-center items-center gap-2">
+                    <span class="font-barlow text-[0.6rem] tracking-[0.45em] uppercase text-white/50">SCROLL</span>
+                    <div class="w-px h-8 bg-gradient-to-b from-[#068FFF] to-transparent animate-scroll-pulse"></div>
+                </a>
             </div>
         </div>
     </div>
+</div>
     <!-- 2 -->
     <div id="origin" class="grid xl:grid-cols-2 lg:p-20 md:p-10 min-h-screen bg-black text-white max-sm:py-5">
         <div class="overflow-hidden xl:block hidden">
@@ -628,6 +627,62 @@ document.addEventListener('DOMContentLoaded', () => {
 
     statEls.forEach(el => observer.observe(el));
 });
+
+(function () {
+    const hero    = document.getElementById('hero');
+    const bg      = document.getElementById('hero-bg');
+    const content = document.getElementById('hero-content');
+    const orb1    = document.getElementById('orb-1-wrap');
+    const orb2    = document.getElementById('orb-2-wrap');
+
+    const SPEED_BG      =  0.40;
+    const SPEED_CONTENT = -0.08;
+    const SPEED_ORB1    =  0.20;
+    const SPEED_ORB2    =  0.28;
+
+    let ticking = false;
+
+    function applyParallax() {
+        const heroTop = hero.getBoundingClientRect().top;
+        const heroH   = hero.offsetHeight;
+
+        // Fully below viewport — skip (section not reached yet)
+        if (heroTop > window.innerHeight) {
+            ticking = false;
+            return;
+        }
+
+        // Fully above viewport — hard reset everything and bail
+        if (heroTop + heroH < 0) {
+            bg.style.transform      = `translateY(0px) scale(1.1)`;
+            content.style.transform = `translateY(0px)`;
+            orb1.style.transform    = `translateY(0px)`;
+            orb2.style.transform    = `translateY(0px)`;
+            ticking = false;
+            return;
+        }
+
+        // In view — apply parallax
+        const scrolled = Math.max(0, -heroTop);
+
+        bg.style.transform      = `translateY(${scrolled * SPEED_BG}px) scale(1.1)`;
+        content.style.transform = `translateY(${scrolled * SPEED_CONTENT}px)`;
+        orb1.style.transform    = `translateY(${scrolled * SPEED_ORB1}px)`;
+        orb2.style.transform    = `translateY(${scrolled * SPEED_ORB2}px)`;
+
+        ticking = false;
+    }
+
+    window.addEventListener('scroll', () => {
+        if (!ticking) {
+            requestAnimationFrame(applyParallax);
+            ticking = true;
+        }
+    }, { passive: true });
+
+    applyParallax();
+})();
+
 </script>
 
 </x-layout>

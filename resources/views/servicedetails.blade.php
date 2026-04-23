@@ -29,7 +29,7 @@
 </div>
 
 {{-- ══════ 2 — INTRODUCTION ══════ --}}
-<div class="bg-black text-white py-20 px-5 sm:px-20 border-t border-white/5">
+<div class="bg-black text-white py-20 px-5 sm:px-20 border-t border-white/5 overflow-hidden">
     <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16 items-center">
         <div data-aos="fade-right">
             <span class="block font-barlow text-[0.55rem] tracking-[0.4em] uppercase text-white/20 mb-4">Overview</span>
@@ -48,7 +48,7 @@
 </div>
 
 {{-- ══════ 3 — WHAT WE OFFER + PROCESS ══════ --}}
-<div class="bg-neutral-950 text-white py-20 px-5 sm:px-20 border-t border-white/5">
+<div class="bg-neutral-950 text-white py-20 px-5 sm:px-20 border-t border-white/5 overflow-hidden">
     <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-px bg-white/5">
 
         {{-- What We Offer --}}
@@ -101,7 +101,7 @@
 </div>
 
 {{-- ══════ 4 — BENEFITS + FUTURE ══════ --}}
-<div class="bg-black text-white py-20 px-5 sm:px-20 border-t border-white/5">
+<div class="bg-black text-white py-20 px-5 sm:px-20 border-t border-white/5 overflow-hidden">
     <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16">
 
         {{-- Benefits --}}

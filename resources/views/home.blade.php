@@ -75,9 +75,32 @@ $m_imgs  = [asset('images/m1.png'),  asset('images/m2.png'),  asset('images/m3.p
     <div class="xl:block hidden overflow-hidden relative h-screen z-10">
         <div class="pointer-events-none absolute top-0 left-0 w-full h-48 bg-gradient-to-b from-black via-black/70 to-transparent z-10"></div>
         <div class="grid grid-cols-3 gap-3 h-full p-3">
-            <div class="swiper swiper-up h-full"><div class="swiper-wrapper">@foreach($h_img1 as $img)<div class="swiper-slide !h-auto"><img src="{{ $img }}" class="w-full h-64 object-cover rounded-xl" alt=""></div>@endforeach</div></div>
-            <div class="swiper swiper-down h-full mt-16"><div class="swiper-wrapper">@foreach($h_img2 as $img)<div class="swiper-slide !h-auto"><img src="{{ $img }}" class="w-full h-64 object-cover rounded-xl" alt=""></div>@endforeach</div></div>
-            <div class="swiper swiper-up h-full"><div class="swiper-wrapper">@foreach($h_img3 as $img)<div class="swiper-slide !h-auto"><img src="{{ $img }}" class="w-full h-64 object-cover rounded-xl" alt=""></div>@endforeach</div></div>
+            <div class="swiper swiper-up h-full">
+                <div class="swiper-wrapper">
+                    @foreach($h_img1 as $img)
+                        <div class="swiper-slide !h-auto">
+                            <img src="{{ $img }}" class="w-full h-64 object-cover rounded-xl" alt=""></div>
+                    @endforeach
+                </div>
+            </div>
+            <div class="swiper swiper-down h-full mt-16">
+                <div class="swiper-wrapper">
+                    @foreach($h_img2 as $img)
+                        <div class="swiper-slide !h-auto">
+                            <img src="{{ $img }}" class="w-full h-64 object-cover rounded-xl" alt="">
+                        </div>
+                    @endforeach
+                </div>
+            </div>
+            <div class="swiper swiper-up h-full">
+                <div class="swiper-wrapper">
+                    @foreach($h_img3 as $img)
+                        <div class="swiper-slide !h-auto">
+                            <img src="{{ $img }}" class="w-full h-64 object-cover rounded-xl" alt="">
+                        </div>
+                    @endforeach
+                </div>
+            </div>
         </div>
         <div class="pointer-events-none absolute bottom-0 left-0 w-full h-48 bg-gradient-to-t from-black via-black/70 to-transparent z-10"></div>
     </div>
