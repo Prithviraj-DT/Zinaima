@@ -10,6 +10,30 @@ $m_imgs  = [asset('images/m1.png'),  asset('images/m2.png'),  asset('images/m3.p
 {{-- Three.js canvas — sits at z:0 behind all sections --}}
 <canvas id="three-canvas" class="bg-black"></canvas>
 
+<div id="loader" class="fixed inset-0 z-[9999] bg-[#0a0a0a] flex items-center justify-center overflow-hidden">
+
+    {{-- Vertical scan lines --}}
+    <div class="absolute inset-0 pointer-events-none" id="loader-lines"></div>
+
+    {{-- Noise grain --}}
+    <div class="absolute inset-0 opacity-30 mix-blend-overlay pointer-events-none"
+         style="background-image:url('data:image/svg+xml,...');background-size:200px"></div>
+
+    <div class="relative z-10 flex flex-col items-center">
+        <p class="font-['Bebas_Neue'] text-[11px] tracking-[0.45em] text-white/30 mb-2">Est. 20XX</p>
+
+        <h1 class="font-['Bebas_Neue'] text-[18vw] leading-none tracking-[0.06em] uppercase bg-[linear-gradient(to_bottom_right,#07B8FF_20%,#FF00CD_95%)] text-transparent bg-clip-text">
+            ZINAIMA
+        </h1>
+
+        <div class="w-[200px] h-px bg-white/10 mt-7 relative">
+            <div id="loader-bar" class="absolute left-0 top-0 h-full bg-[#068FFF] w-0"></div>
+        </div>
+
+        <p id="loader-counter" class="font-['Bebas_Neue'] text-[11px] tracking-[0.2em] text-[#FF00CD]/40 mt-3">000</p>
+    </div>
+</div>
+
 {{-- ═══ 1 — HERO: NO bg-black so canvas shows through ═══ --}}
 <section class="xl:h-screen min-h-screen grid xl:grid-cols-2 overflow-hidden relative" style="z-index:1;">
 
@@ -328,6 +352,42 @@ $m_imgs  = [asset('images/m1.png'),  asset('images/m2.png'),  asset('images/m3.p
 <x-slot:scripts>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
+
+// Animate bar + counter, then slide up
+    const bar = document.getElementById('loader-bar');
+    const counter = document.getElementById('loader-counter');
+    const loader = document.getElementById('loader');
+
+    // Double check Lenis is stopped once initialized
+    if (window.lenis) window.lenis.stop();
+
+    bar.style.transition = 'width 2.6s cubic-bezier(0.4,0,0.2,1) 0.6s';
+    requestAnimationFrame(() => { bar.style.width = '100%'; });
+
+    const start = performance.now();
+    const duration = 3200;
+    (function tick(now) {
+        const p = Math.min((now - start) / duration, 1);
+        const v = p < 0.8 ? p / 0.8 * 85 : 85 + (p - 0.8) / 0.2 * 15;
+        counter.textContent = String(Math.round(v)).padStart(3, '0');
+        if (p < 1) requestAnimationFrame(tick);
+        else {
+            counter.textContent = '100';
+            setTimeout(() => {
+                loader.style.transition = 'transform 1s cubic-bezier(0.76,0,0.24,1)';
+                loader.style.transform = 'translateY(-100%)';
+                
+                // Restore scroll
+                document.documentElement.classList.remove('no-scroll');
+                document.body.classList.remove('no-scroll');
+                if (window.lenis) window.lenis.start();
+
+                setTimeout(() => loader.remove(), 1000);
+            }, 300);
+        }
+    })(start);
+
+
 
 /* ══ FAQ ══ */
 function toggleFaq(btn) {

@@ -451,6 +451,101 @@
             </div>
             </div>
         </div>
+    <!-- 6 -->
+    {{-- <div 
+    x-data="{ bg: '' }"
+    :style="bg ? `background-image: url(${bg}); background-size: cover; background-position: center;` : ''"
+    class="bg-black text-white flex flex-col items-center justify-center gap-5 sm:p-20 p-5 py-16 sm:py-20">
+        <div class="w-full flex flex-col sm:flex-row justify-between items-start sm:items-center gap-5">
+            <div class="flex flex-col justify-center items-start sm:w-[50%] gap-3">
+                <h1 class="sm:text-[50px] text-2xl font-bold uppercase">Our 
+                    <span class="text-[#068FFF]">Work</span>
+                    Speaks
+                </h1>
+                <p class="text-gray-400 text-xs sm:text-sm uppercase tracking-wider">
+                    Explore a selection of projects that showcase our
+                    expertise in AI-powered video production and digital storytelling.
+                </p>
+            </div>
+        </div>
+        <div class="grid md:grid-cols-3 w-full text-[19.2px] gap-5 sm:gap-10">
+            <div
+                @mouseenter="bg = '{{ asset('/images/bg1.jpg') }}'"
+            @mouseleave="bg = ''"
+                class="min-h-40 group bg-neutral-900 p-2 relative">
+                <div class="absolute bottom-0 left-0 h-[1px] bg-[#068FFF]/50 w-full"></div>
+                <div class="flex flex-col gap-3 h-full">
+                    <h4 class="text-xs uppercase text-[#068FFF]">AI Brand Story</h4>
+                    <h3 class="text-3xl font-bold uppercase text-[#068FFF]">TITLE: AI Brand Story</h3>
+                    <p class="text-xs hidden group-hover:block">AI-powered video production and digital storytelling. Lorem ipsum dolor sit, amet
+                        consectetur adipisicing elit. Et deserunt temporibus, harum saepe maiores cum delectus facilis
+                        enim, consectetur voluptas aspernatur. Delectus consequuntur reprehenderit eligendi nesciunt,
+                        cumque et cupiditate nisi.
+                    </p>
+                </div> 
+            </div>  
+            <div class="min-h-40 group bg-neutral-900 p-2 relative">
+                <div class="absolute bottom-0 left-0 h-[1px] bg-[#068FFF]/50 w-full"></div>
+                <div class="flex flex-col gap-3 h-full">
+                    <h4 class="text-xs uppercase text-[#068FFF]">AI Brand Story</h4>
+                    <h3 class="text-3xl font-bold uppercase text-[#068FFF]">TITLE: AI Brand Story</h3>
+                    <p class="text-xs hidden group-hover:block">AI-powered video production and digital storytelling. Lorem ipsum dolor sit, amet
+                        consectetur adipisicing elit. Et deserunt temporibus, harum saepe maiores cum delectus facilis
+                        enim, consectetur voluptas aspernatur. Delectus consequuntur reprehenderit eligendi nesciunt,
+                        cumque et cupiditate nisi.
+                    </p>
+                </div> 
+            </div>  
+            <div class="min-h-40 group bg-neutral-900 p-2 relative">
+                <div class="absolute bottom-0 left-0 h-[1px] bg-[#068FFF]/50 w-full"></div>
+                <div class="flex flex-col gap-3 h-full">
+                    <h4 class="text-xs uppercase text-[#068FFF]">AI Brand Story</h4>
+                    <h3 class="text-3xl font-bold uppercase text-[#068FFF]">TITLE: AI Brand Story</h3>
+                    <p class="text-xs hidden group-hover:block">AI-powered video production and digital storytelling. Lorem ipsum dolor sit, amet
+                        consectetur adipisicing elit. Et deserunt temporibus, harum saepe maiores cum delectus facilis
+                        enim, consectetur voluptas aspernatur. Delectus consequuntur reprehenderit eligendi nesciunt,
+                        cumque et cupiditate nisi.
+                    </p>
+                </div> 
+            </div>  
+            <div class="min-h-40 group bg-neutral-900 p-2 relative">
+                <div class="absolute bottom-0 left-0 h-[1px] bg-[#068FFF]/50 w-full"></div>
+                <div class="flex flex-col gap-3 h-full">
+                    <h4 class="text-xs uppercase text-[#068FFF]">AI Brand Story</h4>
+                    <h3 class="text-3xl font-bold uppercase text-[#068FFF]">TITLE: AI Brand Story</h3>
+                    <p class="text-xs hidden group-hover:block">AI-powered video production and digital storytelling. Lorem ipsum dolor sit, amet
+                        consectetur adipisicing elit. Et deserunt temporibus, harum saepe maiores cum delectus facilis
+                        enim, consectetur voluptas aspernatur. Delectus consequuntur reprehenderit eligendi nesciunt,
+                        cumque et cupiditate nisi.
+                    </p>
+                </div> 
+            </div>  
+            <div class="min-h-40 group bg-neutral-900 p-2 relative">
+                <div class="absolute bottom-0 left-0 h-[1px] bg-[#068FFF]/50 w-full"></div>
+                <div class="flex flex-col gap-3 h-full">
+                    <h4 class="text-xs uppercase text-[#068FFF]">AI Brand Story</h4>
+                    <h3 class="text-3xl font-bold uppercase text-[#068FFF]">TITLE: AI Brand Story</h3>
+                    <p class="text-xs hidden group-hover:block">AI-powered video production and digital storytelling. Lorem ipsum dolor sit, amet
+                        consectetur adipisicing elit. Et deserunt temporibus, harum saepe maiores cum delectus facilis
+                        enim, consectetur voluptas aspernatur. Delectus consequuntur reprehenderit eligendi nesciunt,
+                        cumque et cupiditate nisi.
+                    </p>
+                </div> 
+            </div>  
+            <div class="min-h-40 group bg-neutral-900 p-2 relative">
+                <div class="absolute bottom-0 left-0 h-[1px] bg-[#068FFF]/50 w-full"></div>
+                <div class="flex flex-col gap-3 h-full">
+                    <h4 class="text-xs uppercase text-[#068FFF]">AI Brand Story</h4>
+                    <h3 class="text-3xl font-bold uppercase text-[#068FFF]">TITLE: AI Brand Story</h3>
+                    <p class="text-xs hidden group-hover:block">AI-powered video production and digital storytelling. Lorem ipsum dolor sit, amet
+                        consectetur adipisicing elit. Et deserunt temporibus, harum saepe maiores cum delectus facilis
+                        enim, consectetur voluptas aspernatur. Delectus consequuntur reprehenderit eligendi nesciunt,
+                        cumque et cupiditate nisi.
+                    </p>
+                </div> 
+            </div>  
+        </div> 
+    </div>  --}}
         <!-- 7 -->
         <div class="cta-section min-h-screen flex flex-col items-center justify-center text-white py-24 px-5 sm:px-20">
         <div class="max-w-4xl mx-auto text-center" data-aos="fade-up">

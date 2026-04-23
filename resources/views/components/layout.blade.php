@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="{{ strtolower($active ?? '') === 'home' ? 'no-scroll' : '' }}">
 
 <head>
   <meta charset="UTF-8">
@@ -27,7 +27,7 @@
   {{ $styles ?? '' }}
 </head>
 
-<body>
+<body class="{{ strtolower($active ?? '') === 'home' ? 'no-scroll' : '' }}">
   <div class="font-dmsans">
     <x-nav-bar :active="$active ?? ''"></x-nav-bar>
 

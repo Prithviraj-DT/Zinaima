@@ -2,9 +2,14 @@ import "./bootstrap";
 import Lenis from "lenis";
 
 // Initialize Lenis for buttery smooth scrolling across the entire site
-const lenis = new Lenis({
+window.lenis = new Lenis({
     autoRaf: true,
 });
+
+// If the page is in a loading state, stop Lenis immediately
+if (document.documentElement.classList.contains("no-scroll")) {
+    window.lenis.stop();
+}
 
 // Global Mouse Cursor Trail Logic
 document.addEventListener("DOMContentLoaded", () => {

@@ -41,6 +41,13 @@ html,
 body {
     scroll-behavior: smooth;
 }
+
+.no-scroll {
+    overflow: hidden !important;
+    height: 100% !important;
+    touch-action: none !important;
+    -ms-touch-action: none !important;
+}
 [x-cloak] {
     display: none !important;
 }
