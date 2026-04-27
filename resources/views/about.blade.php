@@ -79,7 +79,7 @@
     >
 
     {{-- Dark overlay --}}
-    <div class="inset-0 absolute bg-black/75 h-screen"></div>
+    <div class="inset-0 absolute bg-black/50 h-screen"></div>
 
     {{-- Ambient glow orbs — slow drift --}}
     {{-- Orb 1 — JS moves the wrapper, CSS floats the inner orb --}}
@@ -122,8 +122,8 @@
 </div>
     <!-- 2 -->
     <div id="origin" class="grid xl:grid-cols-2 lg:p-20 md:p-10 min-h-screen bg-black text-white max-sm:py-5">
-        <div class="overflow-hidden xl:block hidden">
-            <img src="{{ asset('/images/about.png') }}" class="w-150 h-162.5" alt="">
+        <div class="overflow-hidden xl:block hidden w-150 h-162.5">
+            <img src="{{ asset('/images/about.png') }}" class="parallax-img scale-110" alt="">
         </div>
         <div class="flex flex-col gap-10 justify-center px-5 bg-neutral-900 py-10 relative">
             <div class="absolute top-5 right-5 h-2 w-2 bg-[#068FFF]"></div>
@@ -419,7 +419,7 @@
                         cumque et cupiditate nisi.</p>
                 </div>
                 <div class="overflow-hidden relative mt-10">
-                    <img src="{{ asset('/images/bg1.jpg') }}" alt="">
+                    <img src="{{ asset('/images/bg1.jpg') }}" alt="" class="parallax-img w-full transition-transform duration-100 ease-out scale-110">
                 </div>
             </div>
             <div class="">
@@ -432,7 +432,7 @@
                         cumque et cupiditate nisi.</p>
                 </div>
                 <div class="overflow-hidden relative mt-10">
-                    <img src="{{ asset('/images/bg1.jpg') }}" alt="">
+                    <img src="{{ asset('/images/bg1.jpg') }}" alt="" class="parallax-img w-full transition-transform duration-100 ease-out scale-110">
                 </div>
             </div>
             <div class="">
@@ -445,7 +445,7 @@
                         cumque et cupiditate nisi.</p>
                 </div>
                 <div class="overflow-hidden relative mt-10">
-                    <img src="{{ asset('/images/bg1.jpg') }}" alt="">
+                    <img src="{{ asset('/images/bg1.jpg') }}" alt="" class="parallax-img w-full transition-transform duration-100 ease-out scale-110">
                 </div>
             </div>
             </div>
@@ -682,6 +682,24 @@ document.addEventListener('DOMContentLoaded', () => {
 
     applyParallax();
 })();
+
+  const imgs = document.querySelectorAll('.parallax-img');
+
+  window.addEventListener('scroll', () => {
+    imgs.forEach(img => {
+      const rect = img.closest('div').getBoundingClientRect();
+      const windowH = window.innerHeight;
+
+      // How far the element is through the viewport (0 = just entered, 1 = just left)
+      const progress = 1 - (rect.top + rect.height) / (windowH + rect.height);
+      const clampedProgress = Math.min(Math.max(progress, 0), 1);
+
+      // Scale from 1.1 (far) down to 1.0 (fully scrolled past)
+      const scale = 1.1 - clampedProgress * 0.2;
+
+      img.style.transform = `scale(${scale})`;
+    });
+  });
 
 </script>
 

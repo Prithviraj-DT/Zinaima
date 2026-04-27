@@ -33,6 +33,7 @@
 
     {{ $slot }}
 
+    {{-- Image Follower (about page) --}}
     <div id="img-follower"
       class="fixed top-0 left-0 z-[9999] pointer-events-none opacity-0 transition-opacity duration-300 w-48 h-32 overflow-hidden shadow-2xl border border-white/10">
       <img id="img-follower-src" src="" alt="" class="w-full h-full object-cover">

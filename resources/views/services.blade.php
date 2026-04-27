@@ -217,25 +217,44 @@
             </p>
         </div>
 
-        <div id="why-grid" class="relative grid md:grid-cols-2 lg:grid-cols-3 gap-px bg-white/5 overflow-hidden">
-            @foreach([
-                ['fa-solid fa-bolt-lightning',   'Lightning Fast',        'AI-powered automation reduces production time by up to 70% without compromising quality.'],
-                ['fa-solid fa-crown',            'Premium Quality',       'Broadcast-ready output that meets the highest industry standards every single time.'],
-                ['fa-solid fa-infinity',         'Unlimited Revisions',   'Perfect your project with unlimited revisions until you\'re 100% satisfied.'],
-                ['fa-solid fa-shield-halved',    'Secure & Confidential', 'Enterprise-grade security ensures your projects and data remain completely protected.'],
-                ['fa-solid fa-users',            'Expert Team',           'Work with award-winning creatives who understand your vision and brand identity.'],
-                ['fa-solid fa-dollar-sign',      'Cost Effective',        'Premium production value at a fraction of traditional studio costs. No hidden fees.'],
-            ] as [$icon,$title,$desc])
-            <div class="why-card bg-neutral-950 border border-white/5 p-8 sm:p-10 flex flex-col gap-5" data-aos="fade-up">
-                <span class="w-12 h-12 flex items-center justify-center bg-[#068FFF]/10 text-[#068FFF] text-lg">
-                    <i class="{{ $icon }}"></i>
-                </span>
-                <div>
-                    <p class="font-barlow font-bold text-sm uppercase tracking-wider text-white mb-2">{{ $title }}</p>
-                    <p class="font-barlow font-light text-xs leading-relaxed tracking-wider uppercase text-white/50">{{ $desc }}</p>
+        {{-- Stacking Cards --}}
+        <div id="why-stack" class="relative">
+            <div class="sticky top-0 h-screen flex items-center justify-center overflow-hidden">
+                <div class="relative w-full max-w-2xl mx-auto" style="height: 480px;">
+
+                    @foreach([
+                        ['fa-solid fa-bolt-lightning',   'Lightning Fast',        'AI-powered automation reduces production time by up to 70% without compromising quality.',        '01'],
+                        ['fa-solid fa-crown',            'Premium Quality',       'Broadcast-ready output that meets the highest industry standards every single time.',             '02'],
+                        ['fa-solid fa-infinity',         'Unlimited Revisions',   'Perfect your project with unlimited revisions until you\'re 100% satisfied.',                     '03'],
+                        ['fa-solid fa-shield-halved',    'Secure & Confidential', 'Enterprise-grade security ensures your projects and data remain completely protected.',           '04'],
+                        ['fa-solid fa-users',            'Expert Team',           'Work with award-winning creatives who understand your vision and brand identity.',                '05'],
+                        ['fa-solid fa-dollar-sign',      'Cost Effective',        'Premium production value at a fraction of traditional studio costs. No hidden fees.',            '06'],
+                    ] as $ci => [$icon, $title, $desc, $num])
+                    <div
+                        class="why-stack-card absolute inset-0 w-full bg-neutral-900 border border-white/10 p-10 sm:p-14 flex flex-col justify-between"
+                        data-index="{{ $ci }}"
+                        style="top: 0; transform-origin: top center;"
+                    >
+                        {{-- Top row --}}
+                        <div class="flex justify-between items-start">
+                            <span class="w-14 h-14 flex items-center justify-center bg-[#068FFF]/10 text-[#068FFF] text-2xl">
+                                <i class="{{ $icon }}"></i>
+                            </span>
+                            <span class="font-anton text-6xl text-white/5">{{ $num }}</span>
+                        </div>
+
+                        {{-- Content --}}
+                        <div>
+                            <p class="font-anton text-3xl sm:text-5xl uppercase text-white leading-none mb-4">{{ $title }}</p>
+                            <p class="font-barlow font-light text-sm tracking-wider uppercase text-white/50 max-w-lg leading-relaxed">{{ $desc }}</p>
+                        </div>
+
+                        {{-- Bottom accent --}}
+                        <div class="h-px w-full bg-gradient-to-r from-[#068FFF]/40 to-transparent"></div>
+                    </div>
+                    @endforeach
                 </div>
             </div>
-            @endforeach
         </div>
 
         {{-- Testimonial --}}
@@ -380,6 +399,216 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 });
+
+(function () {
+  const stack = document.getElementById('why-stack');
+  if (!stack) return;
+
+  const cards = Array.from(stack.querySelectorAll('.why-stack-card'));
+  const total = cards.length;
+  const TILTS = [-6, 6, -6, 6, -6, 6];
+  const DUR = 700;
+  const EASE = `transform ${DUR}ms cubic-bezier(.77,0,.175,1), opacity ${DUR}ms ease`;
+
+  let active    = 0;
+  let animating = false;
+  let pageLocked = false;
+  let savedY    = 0;
+
+  // ── Init ──
+  function initCards() {
+    cards.forEach((card, i) => {
+      card.style.transition = 'none';
+      card.style.zIndex     = total - i;
+      if (i === 0) {
+        card.style.transform = `translateY(0px) rotate(${TILTS[0]}deg) scale(1)`;
+        card.style.opacity   = '1';
+      } else {
+        card.style.transform = `translateY(100px) rotate(${TILTS[i] * 0.4}deg) scale(${1 - i * 0.04})`;
+        card.style.opacity   = '0';
+      }
+    });
+  }
+
+  function refreshWaiting() {
+    cards.forEach((card, i) => {
+      if (i <= active) return;
+      const behind = i - active;
+      card.style.transition = EASE;
+      card.style.zIndex     = total - behind;
+      card.style.transform  = `translateY(${80 + (behind - 1) * 18}px) rotate(${TILTS[i] * 0.4}deg) scale(${1 - behind * 0.04})`;
+      card.style.opacity    = behind <= 2 ? (0.5 - (behind - 1) * 0.15) : 0;
+    });
+  }
+
+  initCards();
+  refreshWaiting();
+
+  // ── Page lock — keeps window.scrollY frozen ──
+  function lockPage() {
+    if (pageLocked) return;
+    pageLocked = true;
+    if (window.lenis) window.lenis.stop();
+  }
+
+  function unlockPage() {
+    if (!pageLocked) return;
+    pageLocked = false;
+    if (window.lenis) window.lenis.start();
+  }
+
+  // Prevent native touchmove when locked, but allow exit at bounds
+  let touchY = 0;
+  window.addEventListener('touchstart', e => { 
+      touchY = e.touches[0].clientY; 
+  }, { passive: true });
+
+  window.addEventListener('touchmove', (e) => {
+    if (pageLocked) {
+      const dy = touchY - e.touches[0].clientY;
+      // If swiping down (scroll up) at first card, unlock and let it scroll
+      if (dy < -10 && active === 0 && !animating) {
+         unlockPage();
+         return;
+      }
+      // If swiping up (scroll down) at last card, unlock and let it scroll
+      if (dy > 10 && active === total - 1 && !animating) {
+         unlockPage();
+         return;
+      }
+      e.preventDefault();
+    }
+  }, { passive: false });
+
+  // ── Scroll Intersection Logic ──
+  let lastTop = null;
+  function checkScroll() {
+      if (pageLocked) return;
+      const rect = stack.getBoundingClientRect();
+      
+      if (lastTop !== null) {
+          // Scrolling down past the top
+          if (lastTop >= 0 && rect.top < 0 && active < total - 1) {
+              if (window.lenis) {
+                  window.lenis.scrollTo(stack, { immediate: true });
+                  requestAnimationFrame(() => lockPage());
+              } else {
+                  window.scrollTo({ top: window.scrollY + rect.top });
+                  lockPage();
+              }
+          }
+          // Scrolling up past the top
+          else if (lastTop <= 0 && rect.top > 0 && active > 0) {
+              if (window.lenis) {
+                  window.lenis.scrollTo(stack, { immediate: true });
+                  requestAnimationFrame(() => lockPage());
+              } else {
+                  window.scrollTo({ top: window.scrollY + rect.top });
+                  lockPage();
+              }
+          }
+      }
+      lastTop = rect.top;
+  }
+  
+  if (window.lenis) {
+      window.lenis.on('scroll', checkScroll);
+  } else {
+      window.addEventListener('scroll', checkScroll, { passive: true });
+  }
+
+  // ── Card actions ──
+  function nextCard() {
+    const out = cards[active];
+    out.style.zIndex      = total + 2;
+    out.style.transition  = EASE;
+    out.style.transform   = `translateY(-110%) rotate(${TILTS[active]}deg) scale(1)`;
+    out.style.opacity     = '0';
+
+    active++;
+    const inn = cards[active];
+    inn.style.zIndex      = total + 1;
+    inn.style.transition  = EASE;
+    inn.style.transform   = `translateY(0px) rotate(${TILTS[active]}deg) scale(1)`;
+    inn.style.opacity     = '1';
+    refreshWaiting();
+  }
+
+  function prevCard() {
+    const cur = cards[active];
+    cur.style.transition  = EASE;
+    cur.style.transform   = `translateY(100px) rotate(${TILTS[active] * 0.4}deg) scale(0.96)`;
+    cur.style.opacity     = '0';
+
+    active--;
+    const prev = cards[active];
+    prev.style.zIndex     = total + 1;
+    prev.style.transition = EASE;
+    prev.style.transform  = `translateY(0px) rotate(${TILTS[active]}deg) scale(1)`;
+    prev.style.opacity    = '1';
+    refreshWaiting();
+  }
+
+  // ── Wheel ──
+  window.addEventListener('wheel', (e) => {
+    if (!pageLocked) return;
+    
+    const goingDown = e.deltaY > 0;
+
+    if (goingDown) {
+      if (active < total - 1) {
+        e.preventDefault();
+        if (animating) return;
+        animating = true;
+        setTimeout(() => animating = false, DUR + 60);
+        nextCard();
+      } else {
+        // At last card, going down
+        if (animating) {
+           e.preventDefault();
+           return;
+        }
+        unlockPage();
+      }
+    } else {
+      if (active > 0) {
+        e.preventDefault();
+        if (animating) return;
+        animating = true;
+        setTimeout(() => animating = false, DUR + 60);
+        prevCard();
+      } else {
+        // At first card, going up
+        if (animating) {
+           e.preventDefault();
+           return;
+        }
+        unlockPage();
+      }
+    }
+  }, { passive: false });
+
+  // ── Touch ──
+  window.addEventListener('touchend', e => {
+    if (!pageLocked) return;
+    const dy = touchY - e.changedTouches[0].clientY;
+    if (Math.abs(dy) < 30) return;
+
+    if (dy > 0 && active < total - 1) {
+      if (animating) return;
+      animating = true;
+      setTimeout(() => animating = false, DUR + 60);
+      nextCard();
+    } else if (dy < 0 && active > 0) {
+      if (animating) return;
+      animating = true;
+      setTimeout(() => animating = false, DUR + 60);
+      prevCard();
+    }
+  }, { passive: false });
+
+})();
+
 </script>
 
 </x-layout>
