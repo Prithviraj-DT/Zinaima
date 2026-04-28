@@ -1,68 +1,9 @@
 <x-layout :active="$active" title="About Us | DIGITRELL Studios">
 
     <!-- 1 -->
-    <style>
-        /* Clip-path reveal */
-        .clip-reveal {
-            clip-path: inset(0 100% 0 0);
-            animation: revealX 1s cubic-bezier(.77, 0, .175, 1) forwards;
-        }
-
-        @keyframes revealX {
-            to {
-                clip-path: inset(0 0% 0 0);
-            }
-        }
-
-        .delay-200 {
-            animation-delay: .2s;
-        }
-
-        .delay-400 {
-            animation-delay: .4s;
-        }
-
-        /* Scroll pulse */
-        @keyframes scroll-pulse {
-
-            0%,
-            100% {
-                opacity: .3;
-                transform: scaleY(1)
-            }
-
-            50% {
-                opacity: 1;
-                transform: scaleY(1.3)
-            }
-        }
-
-        .animate-scroll-pulse {
-            animation: scroll-pulse 1.8s ease-in-out infinite;
-        }
-
-        /* Orb float */
-        @keyframes orb-float {
-
-            0%,
-            100% {
-                transform: translate(0, 0) scale(1);
-            }
-
-            50% {
-                transform: translate(30px, -40px) scale(1.08);
-            }
-        }
-
-        .animate-orb {
-            animation: orb-float 12s ease-in-out infinite;
-        }
-
-        .animate-orb-delay {
-            animation: orb-float 14s ease-in-out infinite;
-            animation-delay: -6s;
-        }
-    </style>
+    <x-slot:styles>
+    @vite('resources/css/about.css')
+    </x-slot:styles>
 
 <div class="relative overflow-hidden" id="hero">
     {{-- Top / bottom fade --}}

@@ -1,0 +1,30 @@
+/* ══════════════════════════════════════
+   CONTACT PAGE
+══════════════════════════════════════ */
+
+.resource-card {
+    transition:
+        transform 0.4s cubic-bezier(0.77, 0, 0.175, 1),
+        box-shadow 0.4s;
+}
+.resource-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+.resource-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.map-frame {
+    filter: grayscale(100%) invert(90%) contrast(0.85) brightness(0.9);
+    transition: filter 0.5s;
+}
+.map-frame:hover {
+    filter: grayscale(0%) invert(0%) contrast(1) brightness(1);
+}

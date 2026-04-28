@@ -1,0 +1,241 @@
+/* ══════════════════════════════════════
+   HOME PAGE
+══════════════════════════════════════ */
+
+/* ── THREE.JS CANVAS ── */
+#three-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* ── SWIPER ── */
+.swiper-up .swiper-wrapper,
+.swiper-down .swiper-wrapper {
+    transition-timing-function: linear !important;
+}
+
+/* ── FAQ ── */
+.faq-body {
+    max-height: 0;
+    overflow: hidden;
+    transition:
+        max-height 0.5s cubic-bezier(0.77, 0, 0.175, 1),
+        padding 0.3s;
+}
+.faq-item.open .faq-body {
+    max-height: 300px;
+    padding-bottom: 1.5rem;
+}
+.faq-icon {
+    transition:
+        transform 0.4s,
+        background 0.3s;
+}
+.faq-item.open .faq-icon {
+    transform: rotate(45deg);
+    background: #068fff;
+    color: #fff;
+}
+
+/* ── WORK CARDS ── */
+.work-item img {
+    transition:
+        transform 0.7s cubic-bezier(0.77, 0, 0.175, 1),
+        filter 0.5s;
+}
+.work-item:hover img {
+    transform: scale(1.07);
+    filter: grayscale(0%) brightness(0.9) !important;
+}
+.work-item::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: #068fff;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.5s cubic-bezier(0.77, 0, 0.175, 1);
+}
+.work-item:hover::after {
+    transform: scaleX(1);
+}
+
+/* ── GALLERY ── */
+.g-cell {
+    position: relative;
+}
+.g-cell img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition:
+        transform 1.2s cubic-bezier(0.16, 1, 0.3, 1),
+        opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1),
+        filter 0.5s;
+    transform: scale(1.04);
+    opacity: 1;
+}
+.g-cell:hover img {
+    transform: scale(1);
+    filter: grayscale(0%) brightness(1) !important;
+}
+
+.g-cell img.kit-out {
+  transform: scale(1.1);
+  opacity: 0;
+}
+.g-cell img.kit-enter {
+  transform: scale(0.95);
+  opacity: 0;
+}
+.g-cell img.kit-in {
+  transform: scale(1.04);
+  opacity: 1;
+}
+
+/* ── HORIZONTAL TRACK ── */
+.horizontal-track {
+    will-change: transform;
+}
+
+/* ── PROCESS 3D CAROUSEL ── */
+#processCarousel {
+    animation: processSpin 25s linear infinite;
+    transform-style: preserve-3d;
+    position: relative;
+    
+    /* [TO CHANGE CARD WIDTH]: Change this width, and the width in .process-card-wrap below */
+    width: 300px;
+    
+    /* [TO CHANGE HEIGHT]: Change this height, and the height in .process-card-wrap below */
+    height: 200px; 
+}
+@keyframes processSpin {
+    from { transform: rotateY(0deg); }
+    to { transform: rotateY(-360deg); }
+}
+.process-scene {
+    perspective: 1400px;
+    
+    /* [TO CHANGE SCENE HEIGHT]: Change this to give more or less vertical breathing room around the cards */
+    height: 280px; 
+    
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    margin-top: 0;
+    overflow: hidden;
+    width: 100%;
+}
+.process-scene:hover #processCarousel {
+    animation-play-state: paused;
+}
+.process-carousel-scaler {
+    transform-style: preserve-3d;
+    transition: transform 0.5s;
+}
+@media (max-width: 768px) {
+    .process-carousel-scaler {
+        transform: scale(0.65);
+    }
+    .process-scene {
+        height: 200px;
+    }
+}
+.process-card-wrap {
+    position: absolute;
+    
+    /* [TO CHANGE CARD WIDTH]: Match this to the #processCarousel width above */
+    width: 300px;
+    
+    /* [TO CHANGE HEIGHT]: Match this to the #processCarousel height above */
+    height: 200px; 
+    
+    transform-style: preserve-3d;
+    
+    /* [TO CHANGE CIRCLE RADIUS]: Change translateZ to push cards further outward */
+    transform: rotateY(var(--rY)) translateZ(200px);
+}
+.process-card-scaler {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.process-card-wrap:hover .process-card-scaler {
+    transform: translateY(-15px) scale(1.05);
+}
+.process-card-layer {
+    position: absolute;
+    inset: 0;
+    border-radius: 20px;
+    background: rgb(30, 30, 35);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: background 0.5s, border-color 0.5s;
+    pointer-events: none;
+}
+.process-card-wrap:hover .process-card-layer {
+    background: rgb(15, 25, 40);
+    border-color: rgba(6, 143, 255, 0.25);
+}
+.process-card-front, .process-card-back {
+    position: absolute;
+    inset: 0;
+    border-radius: 20px;
+    backface-visibility: hidden;
+    border: 1px solid rgba(255,255,255,0.12);
+    border-top: 1px solid rgba(255,255,255,0.3); /* Top highlight */
+}
+.process-card-front {
+    background: rgb(20, 20, 25);
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.8), inset 0 2px 15px rgba(255,255,255,0.03);
+    transition: border-color 0.5s, box-shadow 0.5s;
+    
+    /* [TO CHANGE CARD THICKNESS/DEPTH]: Adjust this number. Higher = thicker card */
+    transform: translateZ(8px);
+    
+    /* Allow child elements to float in 3D space */
+    transform-style: preserve-3d;
+}
+.process-card-front > div,
+.process-card-front > h3,
+.process-card-front > p {
+    /* Make the text content inside the card pop out in 3D */
+    transform: translateZ(10px);
+}
+.process-card-wrap:hover .process-card-front {
+    border-color: rgba(6, 143, 255, 0.6);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.9), 0 0 35px rgba(6, 143, 255, 0.25), inset 0 2px 15px rgba(6, 143, 255, 0.1);
+}
+.process-card-back {
+    background: #111116;
+    
+    /* [TO CHANGE CARD THICKNESS/DEPTH]: Match this to the translateZ above */
+    transform: rotateY(180deg) translateZ(8px);
+    
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.process-card-back::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 20px;
+    background: repeating-linear-gradient(45deg, transparent, transparent 6px, rgba(255,255,255,0.015) 6px, rgba(255,255,255,0.015) 8px);
+}

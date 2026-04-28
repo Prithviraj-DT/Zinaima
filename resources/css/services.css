@@ -1,0 +1,58 @@
+/* ══════════════════════════════════════
+   SERVICES PAGE
+══════════════════════════════════════ */
+
+/* Process timeline */
+.process-line::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, #068fff, transparent);
+    transform: translateX(-50%);
+}
+@media (max-width: 768px) {
+    .process-line::before {
+        left: 1.25rem;
+    }
+}
+
+/* Service card */
+.service-card {
+    transition:
+        border-color 0.4s,
+        transform 0.4s;
+}
+.service-card:hover {
+    border-color: rgba(6, 143, 255, 0.4);
+    transform: translateY(-4px);
+}
+.service-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: #068fff;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.5s cubic-bezier(0.77, 0, 0.175, 1);
+}
+.service-card:hover::before {
+    transform: scaleX(1);
+}
+
+/* Why card */
+.why-card {
+    transition:
+        background 0.4s,
+        border-color 0.4s;
+}
+.why-card:hover {
+    background: rgba(6, 143, 255, 0.06);
+    border-color: rgba(6, 143, 255, 0.3);
+}
+

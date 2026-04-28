@@ -6,6 +6,9 @@
     ?>
 
     <x-layout :active="$active" title="Home | DIGITRELL Studios">
+    <x-slot:styles>
+    @vite('resources/css/home.css')
+    </x-slot:styles>
 
     {{-- Three.js canvas — sits at z:0 behind all sections --}}
     <canvas id="three-canvas" class="bg-black"></canvas>
@@ -159,7 +162,7 @@
         </div>
     </section>
 
-    <section class="sm:min-h-screen bg-neutral-950 text-white py-16 sm:py-24 px-5 sm:px-20 border-t border-white/5 overflow-hidden relative" style="z-index:2;">
+    <section class="bg-neutral-950 text-white py-16 sm:py-24 px-5 sm:px-20 border-t border-white/5 overflow-hidden relative" style="z-index:2;">
         <div class="max-w-6xl mx-auto grid lg:grid-cols-2 gap-16 items-center">
             <div class="lg:flex hidden gap-6 justify-center items-center" data-aos="fade-right">
                 <div class="relative border border-[#068FFF]/30 flex-shrink-0">

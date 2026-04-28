@@ -1,4 +1,7 @@
 <x-layout :active="$active" title="Services | DIGITRELL Studios">
+    <x-slot:styles>
+    @vite('resources/css/services.css')
+    </x-slot:styles>
 
 {{-- ══════ 1 — HERO ══════ --}}
 <div class="relative min-h-screen bg-black flex items-center justify-center py-20 px-5 md:p-20 overflow-hidden">

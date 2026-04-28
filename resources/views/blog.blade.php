@@ -1,67 +1,9 @@
 <x-layout :active="$active" title="Blog | DIGITRELL Studios">
-    <!-- 1 -->
-    <style>
-        /* Clip-path reveal — can't be done in Tailwind */
-        .clip-reveal {
-            clip-path: inset(0 100% 0 0);
-            animation: revealX 1s cubic-bezier(.77, 0, .175, 1) forwards;
-        }
-
-        @keyframes revealX {
-            to {
-                clip-path: inset(0 0% 0 0);
-            }
-        }
-
-        .delay-200 {
-            animation-delay: .2s;
-        }
-
-        .delay-400 {
-            animation-delay: .4s;
-        }
-
-        .delay-600 {
-            animation-delay: .6s;
-        }
-
-        /* Scroll line pulse */
-        @keyframes scroll-pulse {
-
-            0%,
-            100% {
-                opacity: .3;
-                transform: scaleY(1)
-            }
-
-            50% {
-                opacity: 1;
-                transform: scaleY(1.3)
-            }
-        }
-
-        .animate-scroll-pulse {
-            animation: scroll-pulse 1.8s ease-in-out infinite;
-        }
-
-        /* Floating orb */
-        @keyframes orb-float {
-
-            0%,
-            100% {
-                transform: translate(0, 0) scale(1);
-            }
-
-            50% {
-                transform: translate(30px, -40px) scale(1.08);
-            }
-        }
-
-        .animate-orb {
-            animation: orb-float 12s ease-in-out infinite;
-        }
-    </style>
+    <x-slot:styles>
+    @vite('resources/css/blog.css')
+    </x-slot:styles>
     
+
     <div class="relative min-h-screen bg-black flex items-center justify-center px-5 overflow-hidden">
         {{-- Ambient glow orbs --}}
         <div

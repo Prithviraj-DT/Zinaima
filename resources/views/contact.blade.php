@@ -1,4 +1,7 @@
 <x-layout :active="$active" title="Contact Us | DIGITRELL Studios">
+    <x-slot:styles>
+    @vite('resources/css/contact.css')
+    </x-slot:styles>
     <!-- 1 -->
     {{-- <div class="bg-black h-screen text-[#D1D5DC] flex items-center justify-center relative px-5">
             <div class="absolute lg:block hidden right-24/50 bottom-2/5 w-87.5 h-87.5 bg-[linear-gradient(to_bottom,#000000,#068FFF_40%,#068FFF_60%,#000000)]" style="border-radius:50%"></div>
@@ -128,7 +131,7 @@
                     </label>
                     <select name="service" class="bg-white/5 px-2 py-1 font-bold uppercase text-sm">
                         @foreach($services as $serv)
-                        <option value="{{$serv['title']}}">{{$serv['title']}}</option>
+                        <option class="text-black" value="{{$serv['title']}}">{{$serv['title']}}</option>
                         @endforeach
                     </select>
                     @error('service')
@@ -201,17 +204,6 @@
         </form>
     </div>
     <!-- 3 -->
-<style>
-    /* Resource card hover */
-    .resource-card { transition: transform .4s cubic-bezier(.77,0,.175,1), box-shadow .4s; }
-    .resource-card:hover { transform: translateY(-6px); box-shadow: 0 20px 60px rgba(0,0,0,.5); }
-    .resource-card::before { content:''; position:absolute; top:0; left:0; right:0; height:1px;
-        background:rgba(255,255,255,0.3); }
-
-    /* Map filter */
-    .map-frame { filter: grayscale(100%) invert(90%) contrast(0.85) brightness(0.9); transition: filter .5s; }
-    .map-frame:hover { filter: grayscale(0%) invert(0%) contrast(1) brightness(1); }
-</style>
 
 <div class="bg-black text-white py-24 px-5 sm:px-20 border-t border-white/5">
     <div class="max-w-7xl mx-auto">

@@ -142,13 +142,19 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // ── Scroll Intersection Logic ──
   let lastTop = null;
+  let exitDir = null;     // 'up' | 'down' | null
+
   function checkScroll() {
       if (pageLocked) return;
       const rect = stack.getBoundingClientRect();
       
       if (lastTop !== null) {
-          // Scrolling down past the top
-          if (lastTop >= 0 && rect.top < 0 && active < total - 1) {
+          const crossedDown = lastTop >= 0 && rect.top < 0;   // stack scrolled past top going down
+          const crossedUp   = lastTop <= 0 && rect.top > 0;   // stack scrolled past top going up
+
+          // Scrolling DOWN into the stack
+          if (crossedDown && (active < total - 1 || exitDir === 'up')) {
+              exitDir = null;
               if (window.lenis) {
                   window.lenis.scrollTo(stack, { immediate: true });
                   requestAnimationFrame(() => lockPage());
@@ -157,8 +163,9 @@ document.addEventListener('DOMContentLoaded', () => {
                   lockPage();
               }
           }
-          // Scrolling up past the top
-          else if (lastTop <= 0 && rect.top > 0 && active > 0) {
+          // Scrolling UP into the stack (only if we exited downward before)
+          else if (crossedUp && exitDir === 'down') {
+              exitDir = null;
               if (window.lenis) {
                   window.lenis.scrollTo(stack, { immediate: true });
                   requestAnimationFrame(() => lockPage());
@@ -228,6 +235,7 @@ document.addEventListener('DOMContentLoaded', () => {
            e.preventDefault();
            return;
         }
+        exitDir = 'down';
         unlockPage();
       }
     } else {
@@ -243,6 +251,7 @@ document.addEventListener('DOMContentLoaded', () => {
            e.preventDefault();
            return;
         }
+        exitDir = 'up';
         unlockPage();
       }
     }
